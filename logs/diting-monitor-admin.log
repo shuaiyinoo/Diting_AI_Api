@@ -1,0 +1,76 @@
+2026-07-14 10:40:20 [main] INFO  o.d.m.admin.MonitorAdminApplication - Starting MonitorAdminApplication using Java 25.0.3 with PID 40025 (/Users/mac/Documents/DITING/Diting_AI_Api/diting-extend/diting-monitor-admin/target/classes started by mac in /Users/mac/Documents/DITING/Diting_AI_Api)
+2026-07-14 10:40:20 [main] INFO  o.d.m.admin.MonitorAdminApplication - The following 1 profile is active: "dev"
+2026-07-14 10:40:22 [main] INFO  o.s.b.j.s.JettyServletWebServerFactory - Server initialized with port: 9090
+2026-07-14 10:40:22 [main] INFO  org.eclipse.jetty.server.Server - jetty-12.1.10; built: 2026-05-31T04:45:52.925Z; git: 986024525891c2c20ff08c58ba300dc3b9847586; jvm 25.0.3+9-LTS
+2026-07-14 10:40:22 [main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 2117 ms
+2026-07-14 10:40:22 [main] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-07-14 10:40:22 [main] INFO  o.e.j.server.handler.ContextHandler - Started osbjs.JettyEmbeddedWebAppContext@54326e9{application,/,b=file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.9090.9180104567669581620/,a=AVAILABLE,h=oeje11s.SessionHandler@20216016{STARTED}}
+2026-07-14 10:40:22 [main] INFO  o.e.j.e.s.ServletContextHandler - Started osbjs.JettyEmbeddedWebAppContext@54326e9{application,/,b=file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.9090.9180104567669581620/,a=AVAILABLE,h=oeje11s.SessionHandler@20216016{STARTED}}
+2026-07-14 10:40:22 [main] INFO  org.eclipse.jetty.server.Server - Started oejs.Server@267891bf{STARTING}[12.1.10,sto=0] @287ms
+2026-07-14 10:40:22 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-14 10:40:23 [main] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2026-07-14 10:40:24 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 13 endpoints beneath base path '/actuator'
+2026-07-14 10:40:24 [main] INFO  o.e.j.s.h.ContextHandler.application - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-14 10:40:24 [main] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-14 10:40:24 [main] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-07-14 10:40:24 [main] INFO  org.eclipse.jetty.server.Server - Stopped oejs.Server@267891bf{STOPPING}[12.1.10,sto=0]
+2026-07-14 10:40:24 [main] INFO  o.e.jetty.server.AbstractConnector - Stopped oejs.ServerConnector@656302c{HTTP/1.1, (http/1.1)}{0.0.0.0:9090}
+2026-07-14 10:40:24 [main] INFO  o.e.j.s.h.ContextHandler.application - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-07-14 10:40:24 [main] INFO  o.e.j.e.s.ServletContextHandler - Stopped osbjs.JettyEmbeddedWebAppContext@54326e9{application,/,b=file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.9090.9180104567669581620/,a=AVAILABLE,h=oeje11s.SessionHandler@20216016{STOPPED}}
+2026-07-14 10:40:26 [main] WARN  o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-07-14 10:40:26 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-14 10:40:26 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 9090 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 9090 or configure this application to listen on another port.
+
+2026-07-14 10:42:34 [main] INFO  o.d.m.admin.MonitorAdminApplication - Starting MonitorAdminApplication using Java 25.0.3 with PID 40287 (/Users/mac/Documents/DITING/Diting_AI_Api/diting-extend/diting-monitor-admin/target/classes started by mac in /Users/mac/Documents/DITING/Diting_AI_Api)
+2026-07-14 10:42:34 [main] INFO  o.d.m.admin.MonitorAdminApplication - The following 1 profile is active: "dev"
+2026-07-14 10:42:35 [main] INFO  o.s.b.j.s.JettyServletWebServerFactory - Server initialized with port: 9090
+2026-07-14 10:42:35 [main] INFO  org.eclipse.jetty.server.Server - jetty-12.1.10; built: 2026-05-31T04:45:52.925Z; git: 986024525891c2c20ff08c58ba300dc3b9847586; jvm 25.0.3+9-LTS
+2026-07-14 10:42:35 [main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1704 ms
+2026-07-14 10:42:36 [main] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-07-14 10:42:36 [main] INFO  o.e.j.server.handler.ContextHandler - Started osbjs.JettyEmbeddedWebAppContext@4b4814d0{application,/,b=file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.9090.17673089105677770639/,a=AVAILABLE,h=oeje11s.SessionHandler@4ae8fb2a{STARTED}}
+2026-07-14 10:42:36 [main] INFO  o.e.j.e.s.ServletContextHandler - Started osbjs.JettyEmbeddedWebAppContext@4b4814d0{application,/,b=file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.9090.17673089105677770639/,a=AVAILABLE,h=oeje11s.SessionHandler@4ae8fb2a{STARTED}}
+2026-07-14 10:42:36 [main] INFO  org.eclipse.jetty.server.Server - Started oejs.Server@20216016{STARTING}[12.1.10,sto=0] @423ms
+2026-07-14 10:42:36 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-14 10:42:37 [main] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2026-07-14 10:42:38 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 13 endpoints beneath base path '/actuator'
+2026-07-14 10:42:38 [main] INFO  o.e.j.s.h.ContextHandler.application - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-14 10:42:38 [main] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-14 10:42:38 [main] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-07-14 10:42:38 [main] INFO  o.e.jetty.server.AbstractConnector - Started oejs.ServerConnector@2ef4791a{HTTP/1.1, (http/1.1)}{0.0.0.0:9090}
+2026-07-14 10:42:38 [main] INFO  o.s.boot.jetty.JettyWebServer - Jetty started on port 9090 (http/1.1) with context path '/'
+2026-07-14 10:42:38 [main] INFO  o.d.m.admin.MonitorAdminApplication - Started MonitorAdminApplication in 4.833 seconds (process running for 5.712)
+2026-07-14 10:42:39 [registrationTask1] INFO  d.c.b.a.c.r.DefaultApplicationRegistrator - Application registered itself as 01d69d07e5aa
+2026-07-14 10:42:39 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:42:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:43:18 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:43:38 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:43:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:44:18 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:44:38 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:44:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:45:18 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:45:38 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:45:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:46:18 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:46:38 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:46:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:47:18 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:47:38 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:47:58 [reactor-http-nio-2] INFO  o.d.m.admin.notifier.CustomNotifier - Instance Status Change: 状态名称【服务上线】, 注册名称【ruoyi-monitor-admin】, 实例ID【01d69d07e5aa】, 状态【UP】, 服务URL【http://10.65.193.109:9090/】
+2026-07-14 10:48:06 [SpringApplicationShutdownHook] INFO  o.s.boot.jetty.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-14 10:48:06 [jetty-shutdown] INFO  o.s.boot.jetty.GracefulShutdown - Graceful shutdown complete
+2026-07-14 10:48:06 [SpringApplicationShutdownHook] INFO  o.e.jetty.server.AbstractConnector - Stopped oejs.ServerConnector@2ef4791a{HTTP/1.1, (http/1.1)}{0.0.0.0:9090}

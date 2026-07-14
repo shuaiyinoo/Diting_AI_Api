@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Annotation profile for Diting-AI-Api" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc-scribe/0.15.0/therapi-runtime-javadoc-scribe-0.15.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc/0.15.0/therapi-runtime-javadoc-0.15.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/4.1.0/spring-boot-configuration-processor-4.1.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-processor/1.5.1/mapstruct-plus-processor-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus/1.5.1/mapstruct-plus-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-object-convert/1.5.1/mapstruct-plus-object-convert-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/cn/easii/tutelary-repackage-javapoet/1.0.5/tutelary-repackage-javapoet-1.0.5.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc-scribe/0.15.0/therapi-runtime-javadoc-scribe-0.15.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc/0.15.0/therapi-runtime-javadoc-0.15.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/4.1.0/spring-boot-configuration-processor-4.1.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-processor/1.5.1/mapstruct-plus-processor-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus/1.5.1/mapstruct-plus-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-object-convert/1.5.1/mapstruct-plus-object-convert-1.5.1.jar" />
+          <entry name="$MAVEN_REPOSITORY$/cn/easii/tutelary-repackage-javapoet/1.0.5/tutelary-repackage-javapoet-1.0.5.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
+        </processorPath>
+        <module name="diting-common-satoken" />
+        <module name="diting-monitor-admin" />
+        <module name="diting-workflow" />
+        <module name="diting-common-sms" />
+        <module name="diting-common-mcp" />
+        <module name="diting-admin" />
+        <module name="diting-common-liteflow" />
+        <module name="diting-snailai-server" />
+        <module name="diting-common-excel" />
+        <module name="diting-job" />
+        <module name="diting-common-json" />
+        <module name="diting-demo" />
+        <module name="diting-common-oss" />
+        <module name="diting-ai" />
+        <module name="diting-common-ai" />
+        <module name="diting-common-encrypt" />
+        <module name="diting-common-web" />
+        <module name="diting-gen" />
+        <module name="diting-common-translation" />
+        <module name="diting-common-core" />
+        <module name="diting-common-elasticsearch" />
+        <module name="diting-common-mybatis" />
+        <module name="diting-common-job" />
+        <module name="diting-common-redis" />
+        <module name="diting-common-social" />
+        <module name="diting-common-push" />
+        <module name="diting-common-doc" />
+        <module name="diting-common-log" />
+        <module name="diting-common-security" />
+        <module name="diting-system" />
+        <module name="diting-common-mqtt" />
+        <module name="diting-common-sensitive" />
+        <module name="diting-api" />
+        <module name="diting-snailjob-server" />
+        <module name="diting-common-mail" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="diting-admin" options="-parameters" />
+      <module name="diting-ai" options="-parameters" />
+      <module name="diting-ai-api" options="-parameters" />
+      <module name="diting-api" options="-parameters" />
+      <module name="diting-common" options="-parameters" />
+      <module name="diting-common-ai" options="-parameters" />
+      <module name="diting-common-core" options="-parameters" />
+      <module name="diting-common-doc" options="-parameters" />
+      <module name="diting-common-elasticsearch" options="-parameters" />
+      <module name="diting-common-encrypt" options="-parameters" />
+      <module name="diting-common-excel" options="-parameters" />
+      <module name="diting-common-job" options="-parameters" />
+      <module name="diting-common-json" options="-parameters" />
+      <module name="diting-common-liteflow" options="-parameters" />
+      <module name="diting-common-log" options="-parameters" />
+      <module name="diting-common-mail" options="-parameters" />
+      <module name="diting-common-mcp" options="-parameters" />
+      <module name="diting-common-mqtt" options="-parameters" />
+      <module name="diting-common-mybatis" options="-parameters" />
+      <module name="diting-common-oss" options="-parameters" />
+      <module name="diting-common-push" options="-parameters" />
+      <module name="diting-common-redis" options="-parameters" />
+      <module name="diting-common-satoken" options="-parameters" />
+      <module name="diting-common-security" options="-parameters" />
+      <module name="diting-common-sensitive" options="-parameters" />
+      <module name="diting-common-sms" options="-parameters" />
+      <module name="diting-common-social" options="-parameters" />
+      <module name="diting-common-translation" options="-parameters" />
+      <module name="diting-common-web" options="-parameters" />
+      <module name="diting-demo" options="-parameters" />
+      <module name="diting-extend" options="-parameters" />
+      <module name="diting-gen" options="-parameters" />
+      <module name="diting-job" options="-parameters" />
+      <module name="diting-modules" options="-parameters" />
+      <module name="diting-monitor-admin" options="-parameters" />
+      <module name="diting-snailai-server" options="-parameters" />
+      <module name="diting-snailjob-server" options="-parameters" />
+      <module name="diting-system" options="-parameters" />
+      <module name="diting-workflow" options="-parameters" />
+    </option>
+  </component>
+</project>

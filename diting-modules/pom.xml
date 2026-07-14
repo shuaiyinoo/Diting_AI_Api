@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>diting-ai-api</artifactId>
+        <groupId>org.dromara</groupId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>diting-modules</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        diting-modules 业务模块
+    </description>
+
+    <modules>
+        <module>diting-demo</module>
+        <module>diting-gen</module>
+        <module>diting-job</module>
+        <module>diting-system</module>
+        <module>diting-workflow</module>
+        <module>diting-ai</module>
+    </modules>
+
+</project>

@@ -1,0 +1,91 @@
+2026-07-14 10:48:44 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.0.Final
+2026-07-14 10:48:44 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 25.0.3 with PID 40886 (/Users/mac/Documents/DITING/Diting_AI_Api/diting-admin/target/classes started by mac in /Users/mac/Documents/DITING/Diting_AI_Api)
+2026-07-14 10:48:44 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2026-07-14 10:48:50 [main] INFO  c.g.y.a.MybatisPlusJoinAutoConfiguration - MPJ SqlSessionFactory bean definition: sqlSessionFactory factoryBeanName: com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration factoryMethodName: sqlSessionFactory source: public org.apache.ibatis.session.SqlSessionFactory com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration.sqlSessionFactory(javax.sql.DataSource)
+2026-07-14 10:48:53 [main] INFO  org.eclipse.jetty.server.Server - jetty-12.1.10; built: 2026-05-31T04:45:52.925Z; git: 986024525891c2c20ff08c58ba300dc3b9847586; jvm 25.0.3+9-LTS
+2026-07-14 10:48:54 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2026-07-14 10:48:55 [main] INFO  c.g.y.a.MybatisPlusJoinAutoConfiguration - mybatis plus join properties config complete
+2026-07-14 10:48:55 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2026-07-14 10:49:00 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@76527a00
+2026-07-14 10:49:00 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2026-07-14 10:49:00 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2026-07-14 10:49:00 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [1] datasource,primary datasource named [master]
+2026-07-14 10:49:00 [main] INFO  c.g.y.a.MybatisPlusJoinAutoConfiguration - mybatis plus join SqlInjector init
+2026-07-14 10:49:03 [main] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-07-14 10:49:03 [main] INFO  o.e.j.server.handler.ContextHandler - Started osbjs.JettyEmbeddedWebAppContext@337fd6a1{application,/,b=[file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.8080.12858268953600413744/, jar:file:///Users/mac/.m2/repository/org/dromara/warm/warm-flow-plugin-vue3-ui/1.8.8/warm-flow-plugin-vue3-ui-1.8.8.jar!/META-INF/resources/],a=AVAILABLE,h=oeje11s.SessionHandler@20c9b155{STARTED}}
+2026-07-14 10:49:03 [main] INFO  o.e.j.e.s.ServletContextHandler - Started osbjs.JettyEmbeddedWebAppContext@337fd6a1{application,/,b=[file:///private/var/folders/k4/xxyz5gf5237bnstf7j9wx8_h0000gn/T/jetty-docbase.8080.12858268953600413744/, jar:file:///Users/mac/.m2/repository/org/dromara/warm/warm-flow-plugin-vue3-ui/1.8.8/warm-flow-plugin-vue3-ui-1.8.8.jar!/META-INF/resources/],a=AVAILABLE,h=oeje11s.SessionHandler@20c9b155{STARTED}}
+2026-07-14 10:49:03 [main] INFO  org.eclipse.jetty.server.Server - Started oejs.Server@58c84be1{STARTING}[12.1.10,sto=0] @9920ms
+2026-07-14 10:49:04 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2026-07-14 10:49:04 [main] INFO  org.redisson.Version - Redisson 4.6.1
+2026-07-14 10:49:04 [redisson-netty-1-1] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-07-14 10:49:05 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
+2026-07-14 10:49:05 [main] INFO  c.a.s.a.o.c.c.r.OpenApiHttpInvokeHandler - OpenAPI HTTP client initialized - Base URL: http://127.0.0.1:8900/snail-ai, ConnectTimeout: 5000ms, ReadTimeout: 60000ms, ChatTimeout: 300000ms
+2026-07-14 10:49:06 [main] INFO  c.a.s.a.o.c.c.r.OpenApiHttpInvokeHandler - OpenAPI HTTP client initialized - Base URL: http://127.0.0.1:8900/snail-ai, ConnectTimeout: 5000ms, ReadTimeout: 60000ms, ChatTimeout: 300000ms
+2026-07-14 10:49:06 [main] INFO  c.a.s.a.o.c.c.r.OpenApiHttpInvokeHandler - OpenAPI HTTP client initialized - Base URL: http://127.0.0.1:8900/snail-ai, ConnectTimeout: 5000ms, ReadTimeout: 60000ms, ChatTimeout: 300000ms
+2026-07-14 10:49:06 [main] INFO  c.a.s.a.o.c.c.r.OpenApiHttpInvokeHandler - OpenAPI HTTP client initialized - Base URL: http://127.0.0.1:8900/snail-ai, ConnectTimeout: 5000ms, ReadTimeout: 60000ms, ChatTimeout: 300000ms
+2026-07-14 10:49:06 [main] INFO  c.a.s.a.o.c.c.r.OpenApiHttpInvokeHandler - OpenAPI HTTP client initialized - Base URL: http://127.0.0.1:8900/snail-ai, ConnectTimeout: 5000ms, ReadTimeout: 60000ms, ChatTimeout: 300000ms
+2026-07-14 10:49:07 [main] INFO  c.b.m.e.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext@55caeb35
+2026-07-14 10:49:30 [main] INFO  o.e.j.s.h.ContextHandler.application - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-14 10:49:30 [main] INFO  o.e.jetty.server.AbstractConnector - Started oejs.ServerConnector@48b04f{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2026-07-14 10:49:30 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 46.521 seconds (process running for 47.752)
+2026-07-14 10:49:30 [main] INFO  o.d.c.p.l.MessageTopicListener - 初始化消息主题订阅监听器成功
+2026-07-14 10:49:31 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2026-07-14 10:55:04 [qtp967701734-197] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/message/close],无参数
+2026-07-14 10:55:04 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
+2026-07-14 10:55:04 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[2]毫秒
+2026-07-14 10:55:04 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
+2026-07-14 10:55:04 [qtp967701734-69] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
+2026-07-14 10:55:05 [qtp967701734-197] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/message/close],耗时:[1109]毫秒
+2026-07-14 10:55:06 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[1554]毫秒
+2026-07-14 10:55:07 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
+2026-07-14 10:55:08 [qtp967701734-65] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 8, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
+2026-07-14 10:55:08 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[282]毫秒
+2026-07-14 10:55:13 [qtp967701734-72] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/login],参数类型[json],参数:[{"username":"admin","rememberMe":true,"code":"13","uuid":"bf7c8d2af03b4a87be56ccae24adf38b","clientId":"e5cd7e4891bf95d1d19206ce24a7b32e","grantType":"password"}]
+2026-07-14 10:55:15 [async-1] INFO  o.d.s.s.impl.SysLoginInfoServiceImpl - [0:0:0:0:0:0:0:1]内网IP[admin][Success][登录成功]
+2026-07-14 10:55:15 [qtp967701734-72] INFO  o.d.w.l.UserLoginSuccessListener - user doLogin, userId:sys_user:1761100000000000001, token:***8swfpuAA
+2026-07-14 10:55:15 [qtp967701734-72] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/login],耗时:[2693]毫秒
+2026-07-14 10:55:15 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2026-07-14 10:55:16 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[185]毫秒
+2026-07-14 10:55:16 [qtp967701734-68] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2026-07-14 10:55:16 [qtp967701734-68] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[166]毫秒
+2026-07-14 10:55:16 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/message/box],无参数
+2026-07-14 10:55:16 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/message/box],耗时:[81]毫秒
+2026-07-14 10:55:16 [qtp967701734-199] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/message],参数类型[param],参数:[{"Authorization":["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxNzYxMTAwMDAwMDAwMDAwMDAxIiwicm5TdHIiOiIxVENkZEZHZ3BpcmphcmNsVU1RUmZBZ2h1Nk5iMVRzRCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ1c2VySWQiOjE3NjExMDAwMDAwMDAwMDAwMDEsInVzZXJOYW1lIjoiYWRtaW4iLCJkZXB0SWQiOjE3NjEwMDAwMDAwMDAwMDAxMDMsImRlcHROYW1lIjoi56CU5Y-R6YOo6ZeoIiwiZGVwdENhdGVnb3J5IjoiIn0.jlh5VUvr2onZiiTTDyfKe5mbu1DdZ6oTPPj8swfpuAA"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2026-07-14 10:55:20 [schedule-pool-4] INFO  o.d.c.p.c.SseEmitterSessionManager - 发送主题订阅消息topic:global:message userIds:[1761100000000000001] message:上午好，欢迎登录
+2026-07-14 10:55:20 [redisson-3-2] INFO  o.d.c.p.l.MessageTopicListener - 消息主题订阅收到消息userIds=[1761100000000000001] message=上午好，欢迎登录
+2026-07-14 10:55:30 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/type/sys_user_gender],无参数
+2026-07-14 10:55:30 [qtp967701734-197] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/type/sys_normal_disable],无参数
+2026-07-14 10:55:30 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/config/configKey/sys.user.initPassword],无参数
+2026-07-14 10:55:30 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/deptTree],无参数
+2026-07-14 10:55:30 [qtp967701734-67] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"]}]
+2026-07-14 10:55:30 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/type/sys_user_gender],耗时:[24]毫秒
+2026-07-14 10:55:30 [qtp967701734-197] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/type/sys_normal_disable],耗时:[24]毫秒
+2026-07-14 10:55:30 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/config/configKey/sys.user.initPassword],耗时:[28]毫秒
+2026-07-14 10:55:30 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/deptTree],耗时:[181]毫秒
+2026-07-14 10:55:30 [qtp967701734-67] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/list],耗时:[261]毫秒
+2026-07-14 10:55:35 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/post/deptTree],无参数
+2026-07-14 10:55:35 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/post/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"]}]
+2026-07-14 10:55:35 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/post/deptTree],耗时:[81]毫秒
+2026-07-14 10:55:36 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/post/list],耗时:[213]毫秒
+2026-07-14 10:55:38 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/type/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"]}]
+2026-07-14 10:55:38 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/type/list],耗时:[115]毫秒
+2026-07-14 10:55:38 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_user_gender"]}]
+2026-07-14 10:55:38 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[75]毫秒
+2026-07-14 10:55:40 [qtp967701734-199] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_user_gender"]}]
+2026-07-14 10:55:40 [qtp967701734-199] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[11]毫秒
+2026-07-14 10:55:42 [qtp967701734-72] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_show_hide"]}]
+2026-07-14 10:55:42 [qtp967701734-72] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[73]毫秒
+2026-07-14 10:55:42 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_show_hide"]}]
+2026-07-14 10:55:42 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[10]毫秒
+2026-07-14 10:55:43 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_show_hide"]}]
+2026-07-14 10:55:43 [qtp967701734-69] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[13]毫秒
+2026-07-14 10:55:44 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_normal_disable"]}]
+2026-07-14 10:55:44 [qtp967701734-65] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[10]毫秒
+2026-07-14 10:55:44 [qtp967701734-199] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_normal_disable"]}]
+2026-07-14 10:55:44 [qtp967701734-199] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[11]毫秒
+2026-07-14 10:55:45 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_yes_no"]}]
+2026-07-14 10:55:45 [qtp967701734-198] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[11]毫秒
+2026-07-14 10:55:46 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/list],参数类型[param],参数:[{"pageNum":["1"],"pageSize":["10"],"dictType":["sys_yes_no"]}]
+2026-07-14 10:55:46 [qtp967701734-71] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/list],耗时:[9]毫秒
+2026-07-14 10:55:49 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[DELETE /system/dict/type/refreshCache],无参数
+2026-07-14 10:55:49 [qtp967701734-66] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[DELETE /system/dict/type/refreshCache],耗时:[25]毫秒
