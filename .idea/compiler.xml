@@ -20,34 +20,16 @@
           <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
           <entry name="$MAVEN_REPOSITORY$/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
-          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc-scribe/0.15.0/therapi-runtime-javadoc-scribe-0.15.0.jar" />
-          <entry name="$MAVEN_REPOSITORY$/com/github/therapi/therapi-runtime-javadoc/0.15.0/therapi-runtime-javadoc-0.15.0.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/4.1.0/spring-boot-configuration-processor-4.1.0.jar" />
-          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-processor/1.5.1/mapstruct-plus-processor-1.5.1.jar" />
-          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus/1.5.1/mapstruct-plus-1.5.1.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar" />
-          <entry name="$MAVEN_REPOSITORY$/io/github/linpeilie/mapstruct-plus-object-convert/1.5.1/mapstruct-plus-object-convert-1.5.1.jar" />
-          <entry name="$MAVEN_REPOSITORY$/cn/easii/tutelary-repackage-javapoet/1.0.5/tutelary-repackage-javapoet-1.0.5.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
         </processorPath>
         <module name="diting-common-satoken" />
         <module name="diting-monitor-admin" />
-        <module name="diting-workflow" />
         <module name="diting-common-sms" />
-        <module name="diting-common-mcp" />
         <module name="diting-admin" />
-        <module name="diting-common-liteflow" />
         <module name="diting-snailai-server" />
         <module name="diting-common-excel" />
         <module name="diting-job" />
         <module name="diting-common-json" />
-        <module name="diting-demo" />
         <module name="diting-common-oss" />
-        <module name="diting-ai" />
-        <module name="diting-common-ai" />
         <module name="diting-common-encrypt" />
         <module name="diting-common-web" />
         <module name="diting-gen" />
@@ -70,6 +52,14 @@
         <module name="diting-common-mail" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="diting-ai" target="21" />
+      <module name="diting-common-ai" target="21" />
+      <module name="diting-common-liteflow" target="21" />
+      <module name="diting-common-mcp" target="21" />
+      <module name="diting-demo" target="21" />
+      <module name="diting-workflow" target="21" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

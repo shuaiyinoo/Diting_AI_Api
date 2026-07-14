@@ -422,31 +422,10 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- AI业务模块 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-ai</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
             <!-- 代码生成模块 -->
             <dependency>
                 <groupId>org.dromara</groupId>
                 <artifactId>diting-gen</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
-            <!-- demo模块 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-demo</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
-            <!--  工作流模块  -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-workflow</artifactId>
                 <version>${revision}</version>
             </dependency>
 

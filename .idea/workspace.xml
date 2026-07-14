@@ -4,7 +4,493 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="aee7de16-764d-4cca-83ed-67398e386dd4" name="更改" comment="" />
+    <list default="true" id="aee7de16-764d-4cca-83ed-67398e386dd4" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/src/main/resources/application-prod.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/src/main/resources/application-prod.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/target/classes/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/target/classes/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/target/classes/application-prod.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/target/classes/application-prod.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/WorkflowService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/domain/CompleteTaskDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/domain/FlowCopyDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/domain/FlowInstanceBizExtDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/domain/StartProcessDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/domain/StartProcessReturnDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/event/ProcessDeleteEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/event/ProcessEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/src/main/java/org/dromara/workflow/api/event/ProcessTaskEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/WorkflowService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/domain/CompleteTaskDTO__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/domain/FlowCopyDTO__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/domain/FlowInstanceBizExtDTO__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/domain/StartProcessDTO__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/domain/StartProcessReturnDTO__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/event/ProcessDeleteEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/event/ProcessEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-api/target/classes/org/dromara/workflow/api/event/ProcessTaskEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/src/main/java/org/dromara/common/ai/config/SnailAiConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/src/main/java/org/dromara/common/ai/handler/SnailAiChatExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/target/classes/org/dromara/common/ai/config/SnailAiConfig__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-ai/target/classes/org/dromara/common/ai/handler/SnailAiChatExceptionHandler__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-common/diting-common-bom/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/component/AlwaysFalseComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/component/AlwaysTrueComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/component/ContextRequiredComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/component/FailComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/component/NoopComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/config/LiteFlowAutoConfiguration.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/core/FailMessageProvider.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/java/org/dromara/common/liteflow/utils/LiteFlowUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/component/AlwaysFalseComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/component/AlwaysTrueComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/component/ContextRequiredComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/component/FailComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/component/NoopComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/config/LiteFlowAutoConfiguration__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/core/FailMessageProvider__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-liteflow/target/classes/org/dromara/common/liteflow/utils/LiteFlowUtils__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/src/main/java/org/dromara/common/mcp/config/McpAutoConfiguration.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/src/main/java/org/dromara/common/mcp/core/McpClientTemplate.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/src/main/java/org/dromara/common/mcp/core/McpResourceReadResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/src/main/java/org/dromara/common/mcp/core/McpToolCallResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/target/classes/org/dromara/common/mcp/config/McpAutoConfiguration__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/target/classes/org/dromara/common/mcp/core/McpClientTemplate__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/target/classes/org/dromara/common/mcp/core/McpResourceReadResult__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mcp/target/classes/org/dromara/common/mcp/core/McpToolCallResult__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-ai/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-ai/src/main/java/org/dromara/ai/controller/SnailAiController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-ai/target/classes/org/dromara/ai/controller/SnailAiController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/EsCrudController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/MailSendController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/McpDemoController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/MqttController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/RedisCacheController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/RedisLockController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/RedisPubSubController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/RedisRateLimiterController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/SaTokenTestController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/SmsController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/Swagger3DemoController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestBatchController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestDemoController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestEncryptController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestExcelController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestI18nController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestSensitiveController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/TestTreeController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/WebSocketController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/queue/PriorityDemo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/controller/queue/PriorityQueueController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/Document.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/TestDemo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/TestDemoEncrypt.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/TestTree.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/bo/TestDemoBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/bo/TestTreeBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/vo/ExportDemoVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/vo/TestDemoImportVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/vo/TestDemoVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/domain/vo/TestTreeVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/esmapper/DocumentMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/listener/ExportDemoListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mapper/TestDemoEncryptMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mapper/TestDemoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mapper/TestTreeMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mapper/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mcp/McpDemoClientHandlers.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mcp/McpDemoClientService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/mcp/McpDemoServerTool.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/IExportExcelService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/ITestDemoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/ITestTreeService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/impl/ExportExcelServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/impl/TestDemoServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/impl/TestTreeServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/impl/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/java/org/dromara/demo/service/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/excel/单列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/excel/多sheet列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/excel/多列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/mapper/demo/TestDemoMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/mapper/demo/TestTreeMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/src/main/resources/mapper/package-info.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/META-INF/mps/autoMapper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/excel/单列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/excel/多sheet列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/excel/多列表.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/mapper/demo/TestDemoMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/mapper/demo/TestTreeMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/mapper/package-info.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/EsCrudController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/MailSendController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/McpDemoController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/MqttController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/RedisCacheController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/RedisLockController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/RedisPubSubController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/RedisRateLimiterController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/SaTokenTestController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/SmsController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/Swagger3DemoController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestBatchController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestDemoController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestEncryptController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestExcelController$TestObj1__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestExcelController$TestObj__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestExcelController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestI18nController$TestI18nBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestI18nController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestSensitiveController$TestSensitive__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestSensitiveController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/TestTreeController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/WebSocketController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/queue/PriorityDemo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/controller/queue/PriorityQueueController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/Document__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/TestDemoEncrypt__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/TestDemo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/TestTree__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/bo/TestDemoBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/bo/TestTreeBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/vo/ExportDemoVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/vo/TestDemoImportVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/vo/TestDemoVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/domain/vo/TestTreeVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/esmapper/DocumentMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/listener/ExportDemoListener__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mapper/TestDemoEncryptMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mapper/TestDemoMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mapper/TestTreeMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mcp/McpDemoClientHandlers__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mcp/McpDemoClientService$McpDemoHandleResult__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mcp/McpDemoClientService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mcp/McpDemoServerTool$McpDemoData__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/mcp/McpDemoServerTool__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/IExportExcelService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/ITestDemoService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/ITestTreeService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/impl/ExportExcelServiceImpl$DemoCityData__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/impl/ExportExcelServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/impl/TestDemoServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/classes/org/dromara/demo/service/impl/TestTreeServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/io/github/linpeilie/AutoMapperConfig__3.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/io/github/linpeilie/ConverterMapperAdapter__3.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestDemoToTestDemoImportVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestDemoToTestDemoImportVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestDemoToTestDemoVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestDemoToTestDemoVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestTreeToTestTreeVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/TestTreeToTestTreeVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/bo/TestDemoBoToTestDemoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/bo/TestDemoBoToTestDemoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/bo/TestTreeBoToTestTreeMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/bo/TestTreeBoToTestTreeMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestDemoImportVoToTestDemoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestDemoImportVoToTestDemoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestDemoVoToTestDemoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestDemoVoToTestDemoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestTreeVoToTestTreeMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-demo/target/generated-sources/annotations/org/dromara/demo/domain/vo/TestTreeVoToTestTreeMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/ConditionalOnEnable.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/constant/FlowConstant.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/ButtonPermissionEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/CopySettingEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/MessageTypeEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/NodeExtEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/TaskAssigneeEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/TaskAssigneeType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/TaskOperationEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/TaskStatusEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/common/enums/VariablesEnum.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/config/WarmFlowConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/FlwCategoryController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/FlwDefinitionController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/FlwInstanceController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/FlwSpelController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/FlwTaskController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/controller/TestLeaveController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/FlowCategory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/FlowInstanceBizExt.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/FlowSpel.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/TestLeave.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/BackProcessBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/CompleteTaskBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowCancelBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowCategoryBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowCopyBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowInstanceBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowInvalidBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowNextNodeBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowSpelBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowTaskBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowTerminationBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowUrgeTaskBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/FlowVariableBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/StartProcessBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/TaskOperationBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/bo/TestLeaveBo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/context/CompleteTaskContext.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/context/InstanceDeleteContext.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/context/StartProcessContext.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/context/TaskOperationContext.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/ButtonPermissionVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowCategoryVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowCopyVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowDefinitionVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowHisTaskVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowInstanceVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowSpelVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/FlowTaskVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/NodeExtVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/domain/vo/TestLeaveVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/event/WorkflowCopyEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/event/WorkflowResultMessageEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/event/WorkflowTaskMessageEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/handler/FlowProcessEventHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/handler/WorkflowPermissionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/listener/WorkflowGlobalListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/listener/WorkflowSideEffectListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/complete/CompleteAutoPassComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/complete/CompleteExecuteComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/complete/CompleteNeedAutoPassComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/complete/CompletePrepareComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/instance/InstanceDeleteEventComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/instance/InstanceDeleteExecuteComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/instance/InstanceDeleteExistsComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/instance/InstanceDeleteLoadComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/operation/TaskOpExecuteComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/operation/TaskOpLoadComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/operation/TaskOpNeedNotifyComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/operation/TaskOpNotifyComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/operation/TaskOpPrepareComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/start/StartExecuteComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/start/StartExistsComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/start/StartPrepareInstanceComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/start/StartPrepareRequestComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/liteflow/start/StartResumeComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwCategoryMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwHisTaskMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwInstanceBizExtMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwInstanceMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwSpelMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwTaskMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/FlwUserMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/mapper/TestLeaveMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/rule/SpelRuleComponent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwCategoryService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwCommonService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwDefinitionService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwInstanceService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwNodeExtService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwSpelService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwTaskAssigneeService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/IFlwTaskService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/ITestLeaveService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/CategoryNameTranslationImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwCategoryServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwChartExtServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwCommonServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwDefinitionServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwInstanceServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwNodeExtServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwSpelServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwTaskAssigneeServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/FlwTaskServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/TestLeaveServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/java/org/dromara/workflow/service/impl/WorkflowServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/liteflow/instance-chain.el.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/liteflow/task-chain.el.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/package-info.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwCategoryMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwHisTaskMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwInstanceBizExtMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwInstanceMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwSpelMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwTaskMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/FlwUserMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/src/main/resources/mapper/workflow/TestLeaveMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/META-INF/mps/autoMapper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/liteflow/instance-chain.el.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/liteflow/task-chain.el.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/package-info.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwCategoryMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwHisTaskMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwInstanceBizExtMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwInstanceMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwSpelMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwTaskMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/FlwUserMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/mapper/workflow/TestLeaveMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/constant/FlowConstant__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/ButtonPermissionEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/CopySettingEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/MessageTypeEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/NodeExtEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/TaskAssigneeEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/TaskAssigneeType__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/TaskOperationEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/TaskStatusEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/common/enums/VariablesEnum__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/config/WarmFlowConfig__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/FlwCategoryController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/FlwDefinitionController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/FlwInstanceController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/FlwSpelController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/FlwTaskController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/controller/TestLeaveController__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/FlowCategory__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/FlowInstanceBizExt__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/FlowSpel__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/TestLeave__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/BackProcessBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/CompleteTaskBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowCancelBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowCategoryBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowCopyBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowInstanceBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowInvalidBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowNextNodeBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowSpelBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowTaskBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowTerminationBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowUrgeTaskBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/FlowVariableBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/StartProcessBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/TaskOperationBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/bo/TestLeaveBo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/context/CompleteTaskContext__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/context/InstanceDeleteContext__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/context/StartProcessContext__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/context/TaskOperationContext__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/ButtonPermissionVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowCategoryVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowCopyVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowDefinitionVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowHisTaskVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowInstanceVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowSpelVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/FlowTaskVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/NodeExtVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/domain/vo/TestLeaveVo__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/event/WorkflowCopyEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/event/WorkflowResultMessageEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/event/WorkflowTaskMessageEvent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/handler/FlowProcessEventHandler__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/handler/WorkflowPermissionHandler__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/listener/WorkflowGlobalListener__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/listener/WorkflowSideEffectListener__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/complete/CompleteAutoPassComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/complete/CompleteExecuteComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/complete/CompleteNeedAutoPassComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/complete/CompletePrepareComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/instance/InstanceDeleteEventComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/instance/InstanceDeleteExecuteComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/instance/InstanceDeleteExistsComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/instance/InstanceDeleteLoadComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/operation/TaskOpExecuteComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/operation/TaskOpLoadComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/operation/TaskOpNeedNotifyComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/operation/TaskOpNotifyComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/operation/TaskOpPrepareComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/start/StartExecuteComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/start/StartExistsComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/start/StartPrepareInstanceComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/start/StartPrepareRequestComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/liteflow/start/StartResumeComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwCategoryMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwHisTaskMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwInstanceBizExtMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwInstanceMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwSpelMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwTaskMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/FlwUserMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/mapper/TestLeaveMapper__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/rule/SpelRuleComponent__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwCategoryService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwCommonService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwDefinitionService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwInstanceService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwNodeExtService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwSpelService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwTaskAssigneeService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/IFlwTaskService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/ITestLeaveService__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/CategoryNameTranslationImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwCategoryServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwChartExtServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwCommonServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwDefinitionServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwInstanceServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwNodeExtServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwSpelServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwTaskAssigneeServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/FlwTaskServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/TestLeaveServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/classes/org/dromara/workflow/service/impl/WorkflowServiceImpl__Javadoc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/io/github/linpeilie/AutoMapperConfig__4.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/io/github/linpeilie/ConverterMapperAdapter__4.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/FlowCategoryToFlowCategoryVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/FlowCategoryToFlowCategoryVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/FlowSpelToFlowSpelVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/FlowSpelToFlowSpelVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/TestLeaveToTestLeaveVoMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/TestLeaveToTestLeaveVoMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/FlowCategoryBoToFlowCategoryMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/FlowCategoryBoToFlowCategoryMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/FlowSpelBoToFlowSpelMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/FlowSpelBoToFlowSpelMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/TestLeaveBoToTestLeaveMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/bo/TestLeaveBoToTestLeaveMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/FlowCategoryVoToFlowCategoryMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/FlowCategoryVoToFlowCategoryMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/FlowSpelVoToFlowSpelMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/FlowSpelVoToFlowSpelMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/TestLeaveVoToTestLeaveMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-workflow/target/generated-sources/annotations/org/dromara/workflow/domain/vo/TestLeaveVoToTestLeaveMapperImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-modules/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-console.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-console.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-error.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-error.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-info.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-info.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave1.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave2.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave3.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave4.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave5.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/leave/leave6.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/oracle/oracle_ry_job.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/oracle/oracle_ry_vue.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/oracle/oracle_ry_workflow.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/postgres/postgres_ry_ai.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/postgres/postgres_ry_job.sql" beforeDir="false" afterPath="$PROJECT_DIR$/script/sql/postgres/postgres_diting_job.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/postgres/postgres_ry_vue.sql" beforeDir="false" afterPath="$PROJECT_DIR$/script/sql/postgres/postgres_diting_vue.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/postgres/postgres_ry_workflow.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/ry_ai.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/ry_job.sql" beforeDir="false" afterPath="$PROJECT_DIR$/script/sql/mysql/diting_job.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/ry_vue.sql" beforeDir="false" afterPath="$PROJECT_DIR$/script/sql/mysql/diting_vue.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/ry_workflow.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/sqlserver/sqlserver_ry_job.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/sqlserver/sqlserver_ry_vue.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/sql/sqlserver/sqlserver_ry_workflow.sql" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -35,6 +521,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Maven.diting-ai-api [clean].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RequestMappingsPanelOrder0": "0",
@@ -45,6 +532,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.DromaraApplication.executor": "Run",
     "Spring Boot.MonitorAdminApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
@@ -64,6 +552,11 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/script/sql/mysql" />
+    </key>
+  </component>
   <component name="RunDashboard">
     <option name="configurationTypes">
       <set>
@@ -78,6 +571,7 @@
         <entry key="SpringBootApplicationConfigurationType">
           <value>
             <map>
+              <entry key="DromaraApplication" value="FAILED" />
               <entry key="MonitorAdminApplication" value="STOPPED" />
             </map>
           </value>
@@ -138,7 +632,7 @@
       <workItem from="1783995849841" duration="45000" />
       <workItem from="1783995899607" duration="450000" />
       <workItem from="1783996422749" duration="146000" />
-      <workItem from="1783996575525" duration="715000" />
+      <workItem from="1783996575525" duration="4983000" />
     </task>
     <servers />
   </component>

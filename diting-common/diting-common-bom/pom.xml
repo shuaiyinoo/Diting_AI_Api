@@ -159,31 +159,10 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- liteflow模块 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-common-liteflow</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
             <!-- mqtt模块 -->
             <dependency>
                 <groupId>org.dromara</groupId>
                 <artifactId>diting-common-mqtt</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
-            <!-- ai模块 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-common-ai</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
-            <!-- mcp模块 -->
-            <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>diting-common-mcp</artifactId>
                 <version>${revision}</version>
             </dependency>
 

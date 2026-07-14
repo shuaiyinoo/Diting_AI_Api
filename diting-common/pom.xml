@@ -37,10 +37,7 @@
         <module>diting-common-json</module>
         <module>diting-common-encrypt</module>
         <module>diting-common-push</module>
-        <module>diting-common-liteflow</module>
         <module>diting-common-mqtt</module>
-        <module>diting-common-ai</module>
-        <module>diting-common-mcp</module>
     </modules>
 
 </project>

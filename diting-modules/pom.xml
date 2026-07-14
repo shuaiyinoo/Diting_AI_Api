@@ -16,12 +16,9 @@
     </description>
 
     <modules>
-        <module>diting-demo</module>
         <module>diting-gen</module>
         <module>diting-job</module>
         <module>diting-system</module>
-        <module>diting-workflow</module>
-        <module>diting-ai</module>
     </modules>
 
 </project>
