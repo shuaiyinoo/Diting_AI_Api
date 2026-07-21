@@ -909,3 +909,4 @@ Caused by: org.apache.commons.compress.archivers.ArchiveException: No Archiver f
 	at org.apache.tika.parser.AutoDetectParser.parse(AutoDetectParser.java:158)
 	at org.dromara.rag.ingestion.service.pipeline.parser.TikaDocumentParser.parse(TikaDocumentParser.java:68)
 	... 25 common frames omitted
+2026-07-21 18:50:03 [qtp964557800-54] ERROR o.d.c.s.h.SaTokenExceptionHandler - 请求地址'/system/user/getInfo',认证失败'token 已被冻结：eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxNzYxMTAwMDAwMDAwMDAwMDAxIiwicm5TdHIiOiJCYzdHWUd0andJUkJCOXNmb3VPQjdJeUlzOEhyRzgxZyIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ1c2VySWQiOjE3NjExMDAwMDAwMDAwMDAwMDEsInVzZXJOYW1lIjoiYWRtaW4iLCJkZXB0SWQiOjE3NjEwMDAwMDAwMDAwMDAxMDMsImRlcHROYW1lIjoi56CU5Y-R6YOo6ZeoIiwiZGVwdENhdGVnb3J5IjoiIn0.7rxlyg8QC6sv83WsjOcR4c8lOR5xO2bxHlh7ljng1xY',无法访问系统资源
