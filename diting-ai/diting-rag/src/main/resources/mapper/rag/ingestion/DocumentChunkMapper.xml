@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.rag.ingestion.mapper.DocumentChunkMapper">
+
+    <delete id="deleteByDocumentId">
+        delete from rag_document_chunks
+        where document_id = #{documentId}
+    </delete>
+
+
+    <insert id="insertBatch">
+        insert into rag_document_chunks (
+        id,
+        document_id,
+        group_id,
+        chunk_index,
+        chunk_text,
+        chunk_summary,
+        char_start,
+        char_end,
+        metadata_json,
+        create_time,
+        update_time
+        ) values
+        <foreach collection="chunks" item="chunk" separator=",">
+            (
+            #{chunk.id},
+            #{chunk.documentId},
+            #{chunk.groupId},
+            #{chunk.chunkIndex},
+            #{chunk.chunkText},
+            #{chunk.chunkSummary},
+            #{chunk.charStart},
+            #{chunk.charEnd},
+            cast(#{chunk.metadataJson} as jsonb),
+            #{chunk.createTime},
+            #{chunk.updateTime}
+            )
+        </foreach>
+    </insert>
+
+
+    <select id="selectByDocumentId" resultType="org.dromara.rag.ingestion.model.entity.DocumentChunkEntity">
+        select id,
+               document_id as documentId,
+               group_id as groupId,
+               chunk_index as chunkIndex,
+               chunk_text as chunkText,
+               chunk_summary as chunkSummary,
+               char_start as charStart,
+               char_end as charEnd,
+               metadata_json::text as metadataJson,
+               create_time as createTime,
+               update_time as updateTime
+        from rag_document_chunks
+        where document_id = #{documentId}
+        order by chunk_index asc, id asc
+    </select>
+
+    <select id="selectReadyActiveChunksByDocumentId" resultType="org.dromara.rag.ingestion.model.entity.DocumentChunkEntity">
+        select chunks.id as id,
+               chunks.document_id as documentId,
+               chunks.group_id as groupId,
+               chunks.chunk_index as chunkIndex,
+               chunks.chunk_text as chunkText,
+               chunks.chunk_summary as chunkSummary,
+               chunks.char_start as charStart,
+               chunks.char_end as charEnd,
+               chunks.metadata_json::text as metadataJson,
+               chunks.create_time as createTime,
+               chunks.update_time as updateTime
+        from rag_document_chunks chunks
+                 join rag_documents rag_documents
+                      on rag_documents.id = chunks.document_id
+                          and rag_documents.group_id = chunks.group_id
+        where chunks.group_id = #{groupId}
+          and chunks.document_id = #{documentId}
+          and rag_documents.status = 'READY'
+          and rag_documents.del_flag = '0'
+        order by chunks.chunk_index asc, chunks.id asc
+    </select>
+
+    <select id="selectReadyActiveChunksByIds" resultType="map">
+        select chunks.id as chunkId,
+               chunks.document_id as documentId,
+               chunks.chunk_index as chunkIndex,
+               chunks.chunk_text as chunkText,
+               rag_documents.file_name as fileName
+        from rag_document_chunks chunks
+                 join rag_documents rag_documents
+                      on rag_documents.id = chunks.document_id
+                          and rag_documents.group_id = chunks.group_id
+        where chunks.group_id = #{groupId}
+          and rag_documents.status = 'READY'
+          and rag_documents.del_flag = '0'
+          and chunks.id in
+        <foreach collection="chunkIds" item="chunkId" open="(" separator="," close=")">
+            #{chunkId}
+        </foreach>
+    </select>
+
+    <select id="selectQaReadyChunksByIds" resultType="map">
+        select chunks.group_id as groupId,
+               chunks.id as chunkId,
+               chunks.document_id as documentId,
+               chunks.chunk_index as chunkIndex,
+               chunks.chunk_text as chunkText,
+               rag_documents.file_name as fileName
+        from rag_document_chunks chunks
+                 join rag_documents rag_documents
+                      on rag_documents.id = chunks.document_id
+                          and rag_documents.group_id = chunks.group_id
+        where chunks.group_id = #{groupId}
+          and rag_documents.status = 'READY'
+          and rag_documents.del_flag = '0'
+          and chunks.id in
+        <foreach collection="chunkIds" item="chunkId" open="(" separator="," close=")">
+            #{chunkId}
+        </foreach>
+    </select>
+</mapper>

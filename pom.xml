@@ -72,6 +72,7 @@
         <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <!-- 统一版本号管理：Maven3.X需要，Maven4.0之后已原生支持 -->
         <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
         <!-- 打包默认跳过测试 -->
@@ -436,6 +437,13 @@
                 <version>${revision}</version>
             </dependency>
 
+            <!--  RAG模块  -->
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>diting-rag</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -450,6 +458,8 @@
         <module>diting-modules</module>
         <!-- api模块 -->
         <module>diting-api</module>
+        <!-- AI模块 -->
+        <module>diting-ai</module>
     </modules>
     <packaging>pom</packaging>
 
@@ -493,6 +503,12 @@
                         <arg>-parameters</arg>
                     </compilerArgs>
                 </configuration>
+            </plugin>
+            <!-- 资源文件处理 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>${maven-resources-plugin.version}</version>
             </plugin>
             <!-- 单元测试使用 -->
             <plugin>

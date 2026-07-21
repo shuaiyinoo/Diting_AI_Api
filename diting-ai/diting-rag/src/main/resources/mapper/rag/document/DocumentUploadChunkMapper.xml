@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.rag.document.mapper.DocumentUploadChunkMapper">
+
+    <resultMap id="documentUploadChunkEntityMap"
+               type="org.dromara.rag.document.model.entity.DocumentUploadChunkEntity">
+        <id property="id" column="id"/>
+        <result property="uploadId" column="upload_id"/>
+        <result property="chunkIndex" column="chunk_index"/>
+        <result property="chunkSize" column="chunk_size"/>
+        <result property="chunkHash" column="chunk_hash"/>
+        <result property="storageBucket" column="storage_bucket"/>
+        <result property="storageObjectKey" column="storage_object_key"/>
+        <result property="uploadedAt" column="uploaded_at"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <insert id="upsert" parameterType="org.dromara.rag.document.model.entity.DocumentUploadChunkEntity">
+        insert into rag_document_upload_chunks (
+            id,
+            upload_id,
+            chunk_index,
+            chunk_size,
+            chunk_hash,
+            storage_bucket,
+            storage_object_key,
+            uploaded_at,
+            create_time,
+            update_time
+        ) values (
+            #{id},
+            #{uploadId},
+            #{chunkIndex},
+            #{chunkSize},
+            #{chunkHash},
+            #{storageBucket},
+            #{storageObjectKey},
+            #{uploadedAt},
+            #{createTime},
+            #{updateTime}
+        )
+        on conflict (upload_id, chunk_index) do update
+        set chunk_size = excluded.chunk_size,
+            chunk_hash = excluded.chunk_hash,
+            storage_bucket = excluded.storage_bucket,
+            storage_object_key = excluded.storage_object_key,
+            uploaded_at = excluded.uploaded_at,
+            update_time = excluded.update_time
+    </insert>
+
+    <select id="selectByUploadId" resultMap="documentUploadChunkEntityMap">
+        select id,
+               upload_id,
+               chunk_index,
+               chunk_size,
+               chunk_hash,
+               storage_bucket,
+               storage_object_key,
+               uploaded_at,
+               create_time,
+               update_time
+        from rag_document_upload_chunks
+        where upload_id = #{uploadId}
+        order by chunk_index asc, id asc
+    </select>
+</mapper>

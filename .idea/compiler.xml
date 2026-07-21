@@ -29,6 +29,7 @@
         <module name="diting-common-excel" />
         <module name="diting-job" />
         <module name="diting-common-json" />
+        <module name="diting-rag" />
         <module name="diting-common-oss" />
         <module name="diting-common-encrypt" />
         <module name="diting-common-web" />
@@ -42,9 +43,9 @@
         <module name="diting-common-social" />
         <module name="diting-common-push" />
         <module name="diting-common-doc" />
+        <module name="diting-system" />
         <module name="diting-common-log" />
         <module name="diting-common-security" />
-        <module name="diting-system" />
         <module name="diting-common-mqtt" />
         <module name="diting-common-sensitive" />
         <module name="diting-api" />
@@ -53,7 +54,6 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="diting-ai" target="21" />
       <module name="diting-common-ai" target="21" />
       <module name="diting-common-liteflow" target="21" />
       <module name="diting-common-mcp" target="21" />
@@ -98,6 +98,7 @@
       <module name="diting-job" options="-parameters" />
       <module name="diting-modules" options="-parameters" />
       <module name="diting-monitor-admin" options="-parameters" />
+      <module name="diting-rag" options="-parameters" />
       <module name="diting-snailai-server" options="-parameters" />
       <module name="diting-snailjob-server" options="-parameters" />
       <module name="diting-system" options="-parameters" />

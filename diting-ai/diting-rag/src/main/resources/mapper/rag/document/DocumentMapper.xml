@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.rag.document.mapper.DocumentMapper">
+
+    <select id="selectReadableDocuments"
+            parameterType="org.dromara.rag.document.model.dto.DocumentQuery"
+            resultType="org.dromara.rag.document.model.vo.DocumentListItemVO">
+        select d.id as documentId,
+               d.group_id as groupId,
+               d.file_name as fileName,
+               d.file_ext as fileExt,
+               d.content_type as contentType,
+               d.file_size as fileSize,
+               d.status as status,
+               d.failure_reason as failureReason,
+               d.uploaded_at as uploadedAt,
+               d.uploader_user_id as uploaderUserId,
+               u.user_name as uploaderUserCode,
+               u.nick_name as uploaderDisplayName,
+               d.preview_text as previewText
+        from rag_documents d
+        inner join sys_user u on u.user_id = d.uploader_user_id
+        inner join rag_groups g on g.id = d.group_id
+        inner join rag_group_memberships gm on gm.group_id = d.group_id
+        where d.del_flag = '0'
+          and g.status = 'ACTIVE'
+          and gm.user_id = #{currentUserId}
+        <if test="groupId != null">
+            and d.group_id = #{groupId}
+        </if>
+        <if test="groupRelation != null and groupRelation == 'OWNED'">
+            and gm.role = 'OWNER'
+        </if>
+        <if test="groupRelation != null and groupRelation == 'JOINED'">
+            and gm.role = 'MEMBER'
+        </if>
+        <if test="fileName != null and fileName != ''">
+            and d.file_name like concat('%', #{fileName}, '%')
+        </if>
+        <if test="uploaderUserId != null">
+            and d.uploader_user_id = #{uploaderUserId}
+        </if>
+        <if test="status != null and status != ''">
+            and d.status = #{status}
+        </if>
+        <if test="uploadedFrom != null">
+            and d.uploaded_at <![CDATA[>=]]> #{uploadedFrom}
+        </if>
+        <if test="uploadedTo != null">
+            and d.uploaded_at <![CDATA[<=]]> #{uploadedTo}
+        </if>
+        order by d.uploaded_at desc, d.id desc
+    </select>
+
+    <select id="selectByIdAndGroupId" resultType="org.dromara.rag.document.model.entity.DocumentEntity">
+        select id,
+               group_id as groupId,
+               uploader_user_id as uploaderUserId,
+               file_name as fileName,
+               file_ext as fileExt,
+               content_type as contentType,
+               file_size as fileSize,
+               file_hash as fileHash,
+               storage_bucket as storageBucket,
+               storage_object_key as storageObjectKey,
+               status,
+               del_flag,
+               failure_reason as failureReason,
+               preview_text as previewText,
+               uploaded_at as uploadedAt,
+               processed_at as processedAt,
+               create_time as createTime,
+               update_time as updateTime
+        from rag_documents
+        where id = #{documentId}
+          and group_id = #{groupId}
+          and del_flag = '0'
+    </select>
+
+    <select id="selectByGroupIdAndFileHash" resultType="org.dromara.rag.document.model.entity.DocumentEntity">
+        select id,
+               group_id as groupId,
+               uploader_user_id as uploaderUserId,
+               file_name as fileName,
+               file_ext as fileExt,
+               content_type as contentType,
+               file_size as fileSize,
+               file_hash as fileHash,
+               storage_bucket as storageBucket,
+               storage_object_key as storageObjectKey,
+               status,
+               del_flag,
+               failure_reason as failureReason,
+               preview_text as previewText,
+               uploaded_at as uploadedAt,
+               processed_at as processedAt,
+               create_time as createTime,
+               update_time as updateTime
+        from rag_documents
+        where group_id = #{groupId}
+          and file_hash = #{fileHash}
+          and status = 'READY'
+          and del_flag = '0'
+        order by uploaded_at desc, id desc
+        limit 1
+    </select>
+
+    <update id="markDeleted">
+        update rag_documents
+        set del_flag = '1',
+            update_time = now()
+        where id = #{documentId}
+          and group_id = #{groupId}
+          and del_flag = '0'
+    </update>
+
+    <update id="markStaleProcessingDocumentsFailed">
+        update rag_documents
+        set status = #{toStatus},
+            failure_reason = #{failureReason},
+            processed_at = #{processedAt},
+            update_time = now()
+        where status = #{fromStatus}
+          and del_flag = '0'
+        <if test="staleBefore != null">
+          and update_time <![CDATA[<]]> #{staleBefore}
+        </if>
+    </update>
+</mapper>

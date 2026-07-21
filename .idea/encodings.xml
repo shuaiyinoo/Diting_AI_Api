@@ -3,6 +3,10 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/diting-admin/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/diting-admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/diting-ai/diting-rag/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/diting-ai/diting-rag/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/diting-ai/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/diting-ai/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/diting-api/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/diting-api/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/diting-common/diting-common-ai/src/main/java" charset="UTF-8" />

@@ -1,7 +1,7 @@
 # 开发环境配置
 server:
-  # 服务器的HTTP端口，默认为8080
-  port: 8080
+  # 服务器的HTTP端口，默认为9527
+  port: 9527
   servlet:
     # 应用的访问路径
     context-path: /
@@ -180,6 +180,8 @@ springdoc:
       packages-to-scan: org.dromara.system
     - group: 3.代码生成模块
       packages-to-scan: org.dromara.gen
+    - group: 4.RAG模块
+      packages-to-scan: org.dromara.rag
 
 # 防止XSS攻击
 xss:
@@ -265,6 +267,51 @@ mqtt.client:
     keystore-pass:
     truststore-path:
     truststore-pass:
+
+--- # Spring AI 配置（RAG 模块使用）
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: ollama
+    openai:
+      api-key: ${AI_OPENAI_API_KEY:sk-1b5bad2600c74b5191716d3189afd64f}
+      base-url: ${AI_OPENAI_BASE-URL:https://api.deepseek.com}
+      chat:
+        model: ${AI_CHAT_MODEL:deepseek-v4-flash}
+    ollama:
+      base-url: ${AI_OLLAMA_BASE-URL:http://localhost:11434}
+      embedding:
+        model: ${AI_EMBEDDING_MODEL:qllama/bge-small-zh-v1.5}
+    vectorstore:
+      pgvector:
+        table-name: rag_vector_store
+        dimensions: 512
+        index-type: hnsw
+        distance-type: cosine_distance
+
+--- # RAG 模块配置
+rag:
+  elasticsearch:
+    host: ${ES_HOST:localhost}
+    port: ${ES_PORT:9200}
+    scheme: ${ES_SCHEME:http}
+    index-name: argus_rag_document_chunks
+  ingestion:
+    chunking:
+      target-tokens: 240
+      max-tokens: 320
+      overlap-tokens: 32
+    vector:
+      add-batch-size: 9
+
+--- # MinIO 对象存储配置（RAG 文档存储）
+storage:
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:argus-rag-documents}
 
 --- # elasticsearch 功能配置
 # 文档地址: https://www.easy-es.cn/

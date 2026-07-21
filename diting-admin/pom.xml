@@ -74,6 +74,12 @@
             <artifactId>diting-system</artifactId>
         </dependency>
 
+        <!-- RAG 检索增强生成模块 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>diting-rag</artifactId>
+        </dependency>
+
         <!-- 调度任务模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
