@@ -40,35 +40,44 @@ public class DocumentParserFactory {
     /** 扩展名到解析器的映射表，保持注册顺序 */
     private final Map<String, DocumentParser> parserByExtension = new LinkedHashMap<>();
 
+    /** Tika 支持的所有文档扩展名 */
+    private static final List<String> TIKA_EXTENSIONS = List.of(
+            // 纯文本与标记语言
+            "txt", "md", "csv", "log", "json", "xml", "html", "htm",
+            // 微软 Office
+            "doc", "docx", "xls", "xlsx", "ppt", "pptx",
+            // 开放文档格式
+            "odt", "ods", "odp",
+            // 富文本与电子书
+            "rtf", "epub",
+            // PDF
+            "pdf"
+    );
+
     /**
-     * 无参构造器，默认注册 TXT、Markdown、PDF、DOCX 四种解析器。
+     * 无参构造器，使用 Tika 统一解析器注册所有支持的文档格式。
      *
      * <p>使用 Spring 组件扫描时会自动调用此构造器。
      */
     public DocumentParserFactory() {
         this(List.of(
-                new TxtDocumentParser(),
-                new MdDocumentParser(),
-                new PdfDocumentParser(),
-                new DocxDocumentParser()
+                new TikaDocumentParser()
         ));
     }
 
     /**
      * 有参构造器，通过解析器列表进行注册。
      *
-     * <p>遍历给定的解析器列表，依次尝试注册 "{@code txt}"、"{@code md}"、
-     * "{@code pdf}"、"{@code docx}" 四种扩展名。只有解析器的 {@link DocumentParser#supports(String)}
-     * 返回 {@code true} 时才会将该扩展名与解析器关联。
+     * <p>遍历给定的解析器列表，依次尝试注册 {@link #TIKA_EXTENSIONS} 中定义的所有扩展名。
+     * 只有解析器的 {@link DocumentParser#supports(String)} 返回 {@code true} 时才会将该扩展名与解析器关联。
      *
      * @param parsers 要注册的解析器列表
      */
     public DocumentParserFactory(List<DocumentParser> parsers) {
         for (DocumentParser parser : parsers) {
-            register("txt", parser);
-            register("md", parser);
-            register("pdf", parser);
-            register("docx", parser);
+            for (String ext : TIKA_EXTENSIONS) {
+                register(ext, parser);
+            }
         }
     }
 

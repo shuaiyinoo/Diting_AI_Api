@@ -76,7 +76,7 @@ public class StoredObjectDocumentReader implements DocumentReader {
         String objectKey = documentEntity.getStorageObjectKey();
         DocumentParser parser = parserFactory.getParser(documentEntity.getFileExt());
         try (InputStream inputStream = storageService.getObject(bucket, objectKey)) {
-            String content = parser.parse(inputStream);
+            String content = parser.parse(inputStream, documentEntity.getFileName());
             return List.of(buildDocument(content, bucket, objectKey));
         } catch (ServiceException exception) {
             throw exception;

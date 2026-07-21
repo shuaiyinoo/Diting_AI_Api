@@ -43,9 +43,9 @@
         <module name="diting-common-social" />
         <module name="diting-common-push" />
         <module name="diting-common-doc" />
-        <module name="diting-system" />
         <module name="diting-common-log" />
         <module name="diting-common-security" />
+        <module name="diting-system" />
         <module name="diting-common-mqtt" />
         <module name="diting-common-sensitive" />
         <module name="diting-api" />

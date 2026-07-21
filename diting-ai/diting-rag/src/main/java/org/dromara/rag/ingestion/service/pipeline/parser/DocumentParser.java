@@ -34,9 +34,10 @@ public interface DocumentParser {
      * 将输入流中的文档解析为纯文本字符串。
      *
      * @param inputStream 文档文件的输入流，由调用方负责关闭
+     * @param fileName    原始文件名（含扩展名），用于 Tika 格式类型辅助检测
      * @return 解析后的纯文本内容
      * @throws org.dromara.common.core.exception.ServiceException 当解析过程发生错误时抛出，
      *         异常消息应指明具体文档类型
      */
-    String parse(InputStream inputStream);
+    String parse(InputStream inputStream, String fileName);
 }

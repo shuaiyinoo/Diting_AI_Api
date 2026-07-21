@@ -69,8 +69,19 @@ public class DocumentUploadService {
     private static final long MAX_CHUNK_SIZE = 10L * 1024 * 1024;
     /** 上传会话过期时长：24 小时 */
     private static final long SESSION_EXPIRE_HOURS = 24L;
-    /** 支持的上传文件格式 */
-    private static final Set<String> SUPPORTED_EXTENSIONS = Set.of("txt", "md", "pdf", "docx");
+    /** 支持的上传文件格式（通过 Apache Tika 统一解析） */
+    private static final Set<String> SUPPORTED_EXTENSIONS = Set.of(
+            // 纯文本与标记语言
+            "txt", "md", "csv", "log", "json", "xml", "html", "htm",
+            // 微软 Office
+            "doc", "docx", "xls", "xlsx", "ppt", "pptx",
+            // 开放文档格式
+            "odt", "ods", "odp",
+            // 富文本与电子书
+            "rtf", "epub",
+            // PDF
+            "pdf"
+    );
     /** 上传会话状态：已初始化 */
     private static final String UPLOAD_STATUS_INIT = "INIT";
     /** 上传会话状态：上传中 */
