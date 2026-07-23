@@ -11,10 +11,13 @@ import org.dromara.rag.qa.model.EvidenceLevel;
 import org.dromara.rag.qa.model.QueryPlanResult;
 import org.dromara.rag.qa.service.QueryPlanningService;
 import org.dromara.rag.engine.elasticsearch.ElasticsearchChunkIndexService;
+import org.dromara.rag.engine.neo4j.Neo4jRetrievalAdapter;
 import org.dromara.rag.engine.pgvector.PgVectorRetrievalAdapter;
+import org.dromara.rag.neo4j.retrieval.GraphHit;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -24,15 +27,15 @@ import java.util.*;
 /**
  * 混合文档切片检索服务。
  * <p>
- * 核心检索引擎，融合向量语义检索和关键词检索两个通道，
+ * 核心检索引擎，融合向量语义检索、关键词检索和知识图谱检索三个通道，
  * 通过 RRF（Reciprocal Rank Fusion）算法融合排序，
  * 并支持邻居窗口扩展和证据充分度评估。
  * </p>
  * <h3>检索流程</h3>
  * <ol>
  * <li>查询规划：由 {@link QueryPlanningService} 分析问题并生成检索语句</li>
- * <li>双通道检索：向量检索 + 关键词检索</li>
- * <li>RRF 融合排序：合并两通道结果并按 RRF 评分排序</li>
+ * <li>三通道检索：向量检索 + 关键词检索 + 图谱检索</li>
+ * <li>RRF 融合排序：合并三通道结果并按 RRF 评分排序</li>
  * <li>聚类分组：将连续的切片聚合为类簇</li>
  * <li>邻居窗口扩展：扩展上下文窗口以提供更完整的证据</li>
  * <li>证据充分度评估：根据检索结果评估证据质量</li>
@@ -58,6 +61,8 @@ public class HybridChunkRetrievalService {
     private final PgVectorRetrievalAdapter vectorRetrievalAdapter;
     /** Elasticsearch 关键词检索服务 */
     private final ElasticsearchChunkIndexService elasticsearchChunkIndexService;
+    /** Neo4j 图谱检索适配器（可选） */
+    private final Neo4jRetrievalAdapter neo4jRetrievalAdapter;
     /** 文档切片数据访问层 */
     private final DocumentChunkMapper documentChunkMapper;
     /** 查询规划服务 */
@@ -69,6 +74,10 @@ public class HybridChunkRetrievalService {
 
     /**
      * 主构造函数（Spring 注入），使用默认邻居窗口。
+     * <p>
+     * 图谱检索适配器通过 {@link ObjectProvider} 可选注入：
+     * 仅当 {@code graphrag.neo4j.enabled=true} 时容器中才存在该 Bean。
+     * </p>
      */
     @Autowired
     public HybridChunkRetrievalService(
@@ -76,12 +85,15 @@ public class HybridChunkRetrievalService {
             ElasticsearchChunkIndexService elasticsearchChunkIndexService,
             DocumentChunkMapper documentChunkMapper,
             QueryPlanningService queryPlanningService,
-            DocumentMapper documentMapper) {
-        this(vectorRetrievalAdapter, elasticsearchChunkIndexService, documentChunkMapper, queryPlanningService, documentMapper, DEFAULT_NEIGHBOR_WINDOW);
+            DocumentMapper documentMapper,
+            ObjectProvider<Neo4jRetrievalAdapter> neo4jRetrievalAdapterProvider) {
+        this(vectorRetrievalAdapter, elasticsearchChunkIndexService, documentChunkMapper,
+                queryPlanningService, documentMapper, DEFAULT_NEIGHBOR_WINDOW,
+                neo4jRetrievalAdapterProvider.getIfAvailable());
     }
 
     /**
-     * 构造函数，支持自定义邻居窗口大小。
+     * 构造函数，支持自定义邻居窗口大小和图谱检索适配器。
      */
     public HybridChunkRetrievalService(
             PgVectorRetrievalAdapter vectorRetrievalAdapter,
@@ -90,18 +102,33 @@ public class HybridChunkRetrievalService {
             QueryPlanningService queryPlanningService,
             DocumentMapper documentMapper,
             int neighborWindow) {
+        this(vectorRetrievalAdapter, elasticsearchChunkIndexService, documentChunkMapper, queryPlanningService, documentMapper, neighborWindow, null);
+    }
+
+    /**
+     * 完整构造函数，支持图谱检索适配器。
+     */
+    public HybridChunkRetrievalService(
+            PgVectorRetrievalAdapter vectorRetrievalAdapter,
+            ElasticsearchChunkIndexService elasticsearchChunkIndexService,
+            DocumentChunkMapper documentChunkMapper,
+            QueryPlanningService queryPlanningService,
+            DocumentMapper documentMapper,
+            int neighborWindow,
+            Neo4jRetrievalAdapter neo4jRetrievalAdapter) {
         this.vectorRetrievalAdapter = vectorRetrievalAdapter;
         this.elasticsearchChunkIndexService = elasticsearchChunkIndexService;
         this.documentChunkMapper = documentChunkMapper;
         this.queryPlanningService = queryPlanningService;
         this.documentMapper = documentMapper;
         this.neighborWindow = Math.max(0, neighborWindow);
+        this.neo4jRetrievalAdapter = neo4jRetrievalAdapter;
     }
 
     /**
      * 执行混合检索，返回包含证据文档和证据等级的完整检索结果。
      * <p>
-     * 流程：查询规划 → 双通道检索 → RRF 融合排序 → 聚类分组 → 窗口扩展 → 证据评估。
+     * 流程：查询规划 → 三通道检索 → RRF 融合排序 → 聚类分组 → 窗口扩展 → 证据评估。
      * </p>
      *
      * @param groupId  群组 ID，限定检索范围
@@ -131,12 +158,17 @@ public class HybridChunkRetrievalService {
         for (String plannedQuery : queryPlan.queries()) {
             mergeVectorHits(candidates, validGroupId, plannedQuery);
             mergeKeywordHits(candidates, validGroupId, plannedQuery);
+            // 图谱检索通道（可选）
+            if (neo4jRetrievalAdapter != null) {
+                mergeGraphHits(candidates, validGroupId, plannedQuery);
+            }
         }
 
         long vectorHitCount = candidates.values().stream().filter(c -> c.vectorMatched).count();
         long keywordHitCount = candidates.values().stream().filter(c -> c.keywordMatched).count();
-        log.info("双路检索完成: groupId={}, candidateCount={}, vectorHits={}, keywordHits={}",
-                validGroupId, candidates.size(), vectorHitCount, keywordHitCount);
+        long graphHitCount = candidates.values().stream().filter(c -> c.graphMatched).count();
+        log.info("三路检索完成: groupId={}, candidateCount={}, vectorHits={}, keywordHits={}, graphHits={}",
+                validGroupId, candidates.size(), vectorHitCount, keywordHitCount, graphHitCount);
 
         if (candidates.isEmpty()) {
             long elapsedMs = (System.nanoTime() - startNano) / 1_000_000;
@@ -336,6 +368,21 @@ public class HybridChunkRetrievalService {
             ElasticsearchChunkIndexService.KeywordHit hit = keywordHits.get(index);
             RetrievalCandidate candidate = candidates.computeIfAbsent(hit.chunkId(), ignored -> RetrievalCandidate.fromKeywordHit(hit));
             candidate.mergeKeywordHit(hit, index + 1);
+        }
+    }
+
+    /** 合并图谱检索结果到候选集合，累加 RRF 评分 */
+    private void mergeGraphHits(Map<Long, RetrievalCandidate> candidates, Long groupId, String query) {
+        List<GraphHit> graphHits = neo4jRetrievalAdapter.search(groupId, query, CHANNEL_TOP_K);
+        int rank = 0;
+        for (GraphHit hit : graphHits) {
+            // 防御图谱中的脏数据（如已删除文档残留的空引用），避免后续 NPE
+            if (hit.chunkId() == null || hit.documentId() == null || hit.chunkIndex() == null) {
+                continue;
+            }
+            rank++;
+            RetrievalCandidate candidate = candidates.computeIfAbsent(hit.chunkId(), ignored -> RetrievalCandidate.fromGraphHit(hit));
+            candidate.mergeGraphHit(hit, rank);
         }
     }
 
@@ -566,7 +613,7 @@ public class HybridChunkRetrievalService {
     /**
      * 检索候选项，代表一个切片在检索结果中的命中信息。
      * <p>
-     * 记录该切片在向量检索和关键词检索中的命中情况、各通道评分和 RRF 融合评分。
+     * 记录该切片在向量检索、关键词检索和图谱检索中的命中情况、各通道评分和 RRF 融合评分。
      * </p>
      */
     static final class RetrievalCandidate {
@@ -581,12 +628,16 @@ public class HybridChunkRetrievalService {
         private double vectorScore;
         /** 关键词检索评分（取多次命中的最大值） */
         private double keywordScore;
+        /** 图谱检索评分（取多次命中的最大值） */
+        private double graphScore;
         /** RRF 融合评分（累加值） */
         private double rankingScore;
         /** 是否在向量检索中命中 */
         private boolean vectorMatched;
         /** 是否在关键词检索中命中 */
         private boolean keywordMatched;
+        /** 是否在图谱检索中命中 */
+        private boolean graphMatched;
 
         private RetrievalCandidate(Long documentId, Long chunkId, Integer chunkIndex) {
             this.documentId = documentId;
@@ -604,6 +655,11 @@ public class HybridChunkRetrievalService {
             return new RetrievalCandidate(hit.documentId(), hit.chunkId(), hit.chunkIndex());
         }
 
+        /** 从图谱检索命中结果创建候选项 */
+        static RetrievalCandidate fromGraphHit(GraphHit hit) {
+            return new RetrievalCandidate(hit.documentId(), hit.chunkId(), hit.chunkIndex());
+        }
+
         /** 合并向量检索命中：更新评分并累加 RRF 分数 */
         void mergeVectorHit(PgVectorRetrievalAdapter.VectorHit hit, int rank) {
             this.vectorMatched = true;
@@ -618,36 +674,28 @@ public class HybridChunkRetrievalService {
             this.rankingScore += reciprocalRank(rank);
         }
 
-        Long documentId() {
-            return documentId;
+        /** 合并图谱检索命中：更新评分并累加 RRF 分数 */
+        void mergeGraphHit(GraphHit hit, int rank) {
+            this.graphMatched = true;
+            this.graphScore = Math.max(this.graphScore, hit.score());
+            this.rankingScore += reciprocalRank(rank);
         }
 
-        Long chunkId() {
-            return chunkId;
-        }
+        Long documentId() { return documentId; }
+        Long chunkId() { return chunkId; }
+        Integer chunkIndex() { return chunkIndex; }
+        double vectorScore() { return vectorScore; }
+        double keywordScore() { return keywordScore; }
+        double graphScore() { return graphScore; }
+        double rankingScore() { return rankingScore; }
 
-        Integer chunkIndex() {
-            return chunkIndex;
-        }
-
-        double vectorScore() {
-            return vectorScore;
-        }
-
-        double keywordScore() {
-            return keywordScore;
-        }
-
-        double rankingScore() {
-            return rankingScore;
-        }
-
-        /** 获取检索来源：BOTH（双通道）、VECTOR 或 KEYWORD */
+        /** 获取检索来源：BOTH（多通道）、VECTOR、KEYWORD 或 GRAPH */
         String source() {
-            if (vectorMatched && keywordMatched) {
-                return "BOTH";
-            }
-            return vectorMatched ? "VECTOR" : "KEYWORD";
+            int sourceCount = (vectorMatched ? 1 : 0) + (keywordMatched ? 1 : 0) + (graphMatched ? 1 : 0);
+            if (sourceCount >= 2) return "BOTH";
+            if (vectorMatched) return "VECTOR";
+            if (keywordMatched) return "KEYWORD";
+            return "GRAPH";
         }
 
         /** 计算 RRF 倒数排名分数：1 / (k + rank) */
@@ -680,10 +728,14 @@ public class HybridChunkRetrievalService {
         private double vectorScore;
         /** 类簇的关键词检索评分（取成员最大值） */
         private double keywordScore;
+        /** 类簇的图谱检索评分（取成员最大值） */
+        private double graphScore;
         /** 类簇是否包含向量检索命中的成员 */
         private boolean hasVectorSource;
         /** 类簇是否包含关键词检索命中的成员 */
         private boolean hasKeywordSource;
+        /** 类簇是否包含图谱检索命中的成员 */
+        private boolean hasGraphSource;
 
         private RetrievalCluster(RetrievalCandidate seed) {
             this.documentId = seed.documentId();
@@ -705,10 +757,12 @@ public class HybridChunkRetrievalService {
             rankingScore = Math.max(rankingScore, candidate.rankingScore());
             vectorScore = Math.max(vectorScore, candidate.vectorScore());
             keywordScore = Math.max(keywordScore, candidate.keywordScore());
+            graphScore = Math.max(graphScore, candidate.graphScore());
             hasVectorSource = hasVectorSource || "VECTOR".equals(candidate.source())
                     || "BOTH".equals(candidate.source());
             hasKeywordSource = hasKeywordSource || "KEYWORD".equals(candidate.source())
                     || "BOTH".equals(candidate.source());
+            hasGraphSource = hasGraphSource || "GRAPH".equals(candidate.source());
             if (primaryCandidate == null
                     || candidate.rankingScore() > primaryCandidate.rankingScore()
                     || (candidate.rankingScore() == primaryCandidate.rankingScore()
@@ -741,6 +795,10 @@ public class HybridChunkRetrievalService {
             return keywordScore;
         }
 
+        double graphScore() {
+            return graphScore;
+        }
+
         /** 获取扩展后的起始切片序号（向前扩展 neighborWindow 个切片，最小为 0） */
         int expandedStartChunkIndex(int neighborWindow) {
             return Math.max(0, startChunkIndex - Math.max(0, neighborWindow));
@@ -751,12 +809,13 @@ public class HybridChunkRetrievalService {
             return endChunkIndex + Math.max(0, neighborWindow);
         }
 
-        /** 获取类簇的检索来源：BOTH（双通道）、VECTOR 或 KEYWORD */
+        /** 获取类簇的检索来源：BOTH（多通道）、VECTOR、KEYWORD 或 GRAPH */
         String source() {
-            if (hasVectorSource && hasKeywordSource) {
-                return "BOTH";
-            }
-            return hasVectorSource ? "VECTOR" : "KEYWORD";
+            int sourceCount = (hasVectorSource ? 1 : 0) + (hasKeywordSource ? 1 : 0) + (hasGraphSource ? 1 : 0);
+            if (sourceCount >= 2) return "BOTH";
+            if (hasVectorSource) return "VECTOR";
+            if (hasKeywordSource) return "KEYWORD";
+            return "GRAPH";
         }
     }
 }

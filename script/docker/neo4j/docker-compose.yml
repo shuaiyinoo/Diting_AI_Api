@@ -1,0 +1,44 @@
+# ===================================================
+# Diting-RAG Neo4j 知识图谱数据库
+# 
+# 国内用户如无法拉取镜像，请使用以下方案：
+# 1. 使用 docker-compose-china.yml (已配置国内镜像源)
+# 2. 配置 Docker 镜像加速器 (见 国内安装指南.md)
+# ===================================================
+
+version: '3.8'
+
+services:
+  neo4j:
+    # 国内用户请替换为: dockerpull.org/neo4j:5.26.0-community
+    image: neo4j:5.26.0-community
+    container_name: diting-neo4j
+    restart: always
+    ports:
+      - "7474:7474"   # HTTP / Neo4j Browser (Web 管理界面)
+      - "7687:7687"   # Bolt 协议 (应用连接端口)
+    environment:
+      # 认证信息
+      - NEO4J_AUTH=neo4j/diting_neo4j_2026
+      # 插件安装 (APOC 过程库 + GDS 图数据科学)
+      - NEO4J_PLUGINS=["apoc","graph-data-science"]
+      # 允许 APOC 和 GDS 过程执行
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*
+      - NEO4J_dbms_security_procedures_allowlist=apoc.*
+      # JVM 内存配置
+      - NEO4J_dbms_memory_heap_initial__size=512m
+      - NEO4J_dbms_memory_heap_max__size=2G
+      # 页面缓存 (影响图查询性能，建议 >= 数据大小)
+      - NEO4J_dbms_memory_pagecache_size=1G
+      # 监听地址
+      - NEO4J_server_default__listen__address=0.0.0.0
+    volumes:
+      - ./data:/data           # 数据持久化
+      - ./logs:/logs           # 日志
+      - ./plugins:/plugins     # 插件目录
+    networks:
+      - diting-network
+
+networks:
+  diting-network:
+    driver: bridge

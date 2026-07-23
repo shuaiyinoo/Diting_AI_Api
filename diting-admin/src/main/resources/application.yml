@@ -305,6 +305,32 @@ rag:
     vector:
       add-batch-size: 9
 
+--- # Neo4j 知识图谱配置 (GraphRAG 三路召回)
+spring:
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:diting_neo4j_2026}
+    pool:
+      max-connection-pool-size: 20
+      connection-acquisition-timeout: 30s
+
+graphrag:
+  neo4j:
+    enabled: ${NEO4J_ENABLED:true}
+    max-depth: 2
+    max-nodes: 30
+    min-entity-score: 0.5
+    extraction:
+      enabled: ${NEO4J_EXTRACTION_ENABLED:true}
+      batch-size: 5
+      max-retries: 3
+    hybrid:
+      vector-weight: 0.4
+      keyword-weight: 0.3
+      graph-weight: 0.3
+
 --- # MinIO 对象存储配置（RAG 文档存储）
 storage:
   minio:

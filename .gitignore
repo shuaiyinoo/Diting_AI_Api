@@ -1,4 +1,2 @@
-/target/
-*/target/
-/target/
-*/target/
+# 编译产物（Maven 各模块的 target 目录）
+**/target/

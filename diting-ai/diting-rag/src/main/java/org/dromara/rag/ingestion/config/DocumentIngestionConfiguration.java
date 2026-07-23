@@ -10,6 +10,9 @@ import org.dromara.rag.ingestion.service.pipeline.transformer.TextCleanupTransfo
 import org.dromara.rag.ingestion.vector.VectorIngestionService;
 import org.dromara.rag.engine.storage.ObjectStorageService;
 import org.dromara.rag.ingestion.service.pipeline.transformer.ChunkingProperties;
+import org.dromara.rag.neo4j.extraction.EntityMerger;
+import org.dromara.rag.neo4j.extraction.TripleExtractionService;
+import org.dromara.rag.neo4j.graph.GraphWriteService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -68,7 +71,10 @@ public class DocumentIngestionConfiguration {
             ObjectProvider<TextCleanupTransformer> textCleanupTransformerProvider,
             ObjectProvider<StructureAwareChunkTransformer> chunkTransformerProvider,
             ObjectProvider<ChunkService> chunkServiceProvider,
-            ObjectProvider<VectorIngestionService> vectorServiceProvider
+            ObjectProvider<VectorIngestionService> vectorServiceProvider,
+            ObjectProvider<TripleExtractionService> tripleExtractionServiceProvider,
+            ObjectProvider<GraphWriteService> graphWriteServiceProvider,
+            ObjectProvider<EntityMerger> entityMergerProvider
     ) {
         return new EtlDocumentIngestionProcessor(
                 requireBean(documentMapperProvider, DocumentMapper.class),
@@ -77,7 +83,10 @@ public class DocumentIngestionConfiguration {
                 requireBean(textCleanupTransformerProvider, TextCleanupTransformer.class),
                 requireBean(chunkTransformerProvider, StructureAwareChunkTransformer.class),
                 requireBean(chunkServiceProvider, ChunkService.class),
-                requireBean(vectorServiceProvider, VectorIngestionService.class)
+                requireBean(vectorServiceProvider, VectorIngestionService.class),
+                tripleExtractionServiceProvider.getIfAvailable(),
+                graphWriteServiceProvider.getIfAvailable(),
+                entityMergerProvider.getIfAvailable()
         );
     }
 

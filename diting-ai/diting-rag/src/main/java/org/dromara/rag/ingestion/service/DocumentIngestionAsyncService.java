@@ -10,8 +10,11 @@ import org.dromara.rag.ingestion.model.entity.DocumentChunkEntity;
 import org.dromara.rag.ingestion.service.DocumentIngestionProcessor;
 import org.dromara.rag.ingestion.vector.VectorIngestionService;
 import org.dromara.rag.engine.elasticsearch.ElasticsearchChunkIndexService;
+import org.dromara.rag.neo4j.graph.GraphWriteService;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
@@ -55,6 +58,12 @@ public class DocumentIngestionAsyncService {
     private final VectorIngestionService vectorIngestionService;
     /** Elasticsearch chunk 索引服务 */
     private final ElasticsearchChunkIndexService elasticsearchChunkIndexService;
+    /** 图谱写入服务（可选，用于清理旧图谱数据） */
+    private final GraphWriteService graphWriteService;
+
+    /** 是否启用 Neo4j 知识图谱功能 */
+    @Value("${graphrag.neo4j.enabled:false}")
+    private boolean neo4jEnabled;
 
     /**
      * 构造异步 ETL 服务，注入所有依赖。
@@ -64,19 +73,22 @@ public class DocumentIngestionAsyncService {
      * @param documentChunkMapper            文档分块数据访问层
      * @param vectorIngestionService         向量导入服务
      * @param elasticsearchChunkIndexService ES chunk 索引服务
+     * @param graphWriteServiceProvider      图谱写入服务提供者（可选）
      */
     public DocumentIngestionAsyncService(
             DocumentMapper documentMapper,
             DocumentIngestionProcessor documentIngestionProcessor,
             DocumentChunkMapper documentChunkMapper,
             VectorIngestionService vectorIngestionService,
-            ElasticsearchChunkIndexService elasticsearchChunkIndexService
+            ElasticsearchChunkIndexService elasticsearchChunkIndexService,
+            ObjectProvider<GraphWriteService> graphWriteServiceProvider
     ) {
         this.documentMapper = documentMapper;
         this.documentIngestionProcessor = documentIngestionProcessor;
         this.documentChunkMapper = documentChunkMapper;
         this.vectorIngestionService = vectorIngestionService;
         this.elasticsearchChunkIndexService = elasticsearchChunkIndexService;
+        this.graphWriteService = graphWriteServiceProvider.getIfAvailable();
     }
 
     /**
@@ -99,7 +111,7 @@ public class DocumentIngestionAsyncService {
     public void ingestDocument(Long documentId, Long groupId) {
         DocumentEntity document = requireDocument(documentId, groupId);
         log.info("开始异步执行文档ETL: documentId={}, groupId={}", documentId, groupId);
-        cleanupProcessingArtifacts(documentId);
+        cleanupProcessingArtifacts(documentId, groupId);
         documentIngestionProcessor.process(documentId, groupId);
         syncSearchIndex(document);
         markDocumentStatus(documentId, groupId, DocumentStatus.READY.name(), null, LocalDateTime.now());
@@ -120,7 +132,7 @@ public class DocumentIngestionAsyncService {
     @Transactional
     public void recover(RuntimeException exception, Long documentId, Long groupId) {
         log.error("异步文档ETL最终失败: documentId={}, groupId={}, reason={}", documentId, groupId, exception.getMessage(), exception);
-        cleanupProcessingArtifacts(documentId);
+        cleanupProcessingArtifacts(documentId, groupId);
         markDocumentStatus(
                 documentId,
                 groupId,
@@ -149,11 +161,13 @@ public class DocumentIngestionAsyncService {
     /**
      * 清理上一次处理遗留的中间产物。
      *
-     * <p>依次删除 chunk 记录、向量数据和 ES 索引。每项清理失败时仅记录日志，不中断后续清理。
+     * <p>依次删除 chunk 记录、向量数据、ES 索引和 Neo4j 图谱数据。
+     * 每项清理失败时仅记录日志，不中断后续清理。
      *
      * @param documentId 文档 ID
+     * @param groupId    文档所属群组 ID
      */
-    private void cleanupProcessingArtifacts(Long documentId) {
+    private void cleanupProcessingArtifacts(Long documentId, Long groupId) {
         log.info("开始清理上次处理中间产物: documentId={}", documentId);
         try {
             documentChunkMapper.deleteByDocumentId(documentId);
@@ -169,6 +183,14 @@ public class DocumentIngestionAsyncService {
             elasticsearchChunkIndexService.deleteDocumentChunks(documentId);
         } catch (RuntimeException exception) {
             log.warn("清理旧 ES 索引失败: documentId={}, reason={}", documentId, exception.getMessage());
+        }
+        // 清理 Neo4j 旧图谱数据，避免重新摄入后旧 chunkId 成为孤儿节点污染召回
+        if (neo4jEnabled && graphWriteService != null) {
+            try {
+                graphWriteService.deleteDocumentAndRelated(String.valueOf(documentId), String.valueOf(groupId));
+            } catch (RuntimeException exception) {
+                log.warn("清理旧图谱数据失败: documentId={}, reason={}", documentId, exception.getMessage());
+            }
         }
         log.info("中间产物清理完成: documentId={}", documentId);
     }

@@ -1,0 +1,53 @@
+# ===================================================
+# 国内环境专用 - 使用阿里云镜像加速器拉取 Neo4j
+# 使用方法：docker-compose -f docker-compose-china.yml up -d
+# ===================================================
+
+version: '3.8'
+
+services:
+  neo4j:
+    # 方案一：使用阿里云个人镜像仓库 (推荐，需要先配置加速器)
+    # image: neo4j:5.26.0-community
+    
+    # 方案二：使用 Docker Hub 镜像加速器 (无需注册，直接可用)
+    # 以下镜像源由第三方维护，版本可能略有延迟
+    # image: dockerpull.org/neo4j:5.26.0-community
+    
+    # 方案三：使用 DaoCloud 镜像 (备选)
+    # image:// m.daocloud.io/docker.io/library/neo4j:5.26.0-community
+
+    # 方案四：使用 毫米镜像
+    # docker.1ms.run/neo4j:5.26.0-community
+    image: docker.1ms.run/neo4j:5.26.0-community
+    
+    container_name: diting-neo4j
+    restart: always
+    ports:
+      - "7474:7474"   # HTTP / Neo4j Browser (Web 管理界面)
+      - "7687:7687"   # Bolt 协议 (应用连接端口)
+    environment:
+      # 认证信息
+      - NEO4J_AUTH=neo4j/diting_neo4j_2026
+      # 插件安装 (APOC 过程库 + GDS 图数据科学)
+      - NEO4J_PLUGINS=["apoc","graph-data-science"]
+      # 允许 APOC 和 GDS 过程执行
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*
+      - NEO4J_dbms_security_procedures_allowlist=apoc.*
+      # JVM 内存配置
+      - NEO4J_dbms_memory_heap_initial__size=512m
+      - NEO4J_dbms_memory_heap_max__size=2G
+      # 页面缓存 (影响图查询性能，建议 >= 数据大小)
+      - NEO4J_dbms_memory_pagecache_size=1G
+      # 监听地址
+      - NEO4J_server_default__listen__address=0.0.0.0
+    volumes:
+      - ./data:/data           # 数据持久化
+      - ./logs:/logs           # 日志
+      - ./plugins:/plugins     # 插件目录
+    networks:
+      - diting-network
+
+networks:
+  diting-network:
+    driver: bridge
