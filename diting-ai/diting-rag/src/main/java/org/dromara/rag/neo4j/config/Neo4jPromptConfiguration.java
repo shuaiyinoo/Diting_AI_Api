@@ -41,4 +41,20 @@ public class Neo4jPromptConfiguration {
                 .resource(new ClassPathResource("prompts/neo4j/query-entity-extraction.st"))
                 .build();
     }
+
+    /** 图谱问答系统提示词：定义基于图谱上下文作答的角色与规则（无变量） */
+    @Bean("graphChatSystemPromptTemplate")
+    public PromptTemplate graphChatSystemPromptTemplate() {
+        return PromptTemplate.builder()
+                .resource(new ClassPathResource("prompts/neo4j/graph-chat-system.st"))
+                .build();
+    }
+
+    /** 图谱问答用户提示词：支持 {question}/{entityContext}/{relationContext}/{chunkContext} 插值 */
+    @Bean("graphChatUserPromptTemplate")
+    public PromptTemplate graphChatUserPromptTemplate() {
+        return PromptTemplate.builder()
+                .resource(new ClassPathResource("prompts/neo4j/graph-chat-user.st"))
+                .build();
+    }
 }

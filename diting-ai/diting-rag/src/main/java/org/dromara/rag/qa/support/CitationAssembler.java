@@ -56,7 +56,9 @@ public class CitationAssembler {
                 readInteger(metadata, "chunkIndex"),
                 fileName,
                 readScore(metadata),
-                null
+                null,
+                readText(metadata, "retrievalSource"),
+                readStringList(metadata, "graphEntities")
         );
     }
 
@@ -91,6 +93,19 @@ public class CitationAssembler {
     private String readText(Map<String, Object> metadata, String key) {
         Object value = metadata.get(key);
         return value instanceof String text ? text.trim() : null;
+    }
+
+    /** 从元数据中安全读取字符串列表，非列表或为空时返回 {@code null} */
+    private List<String> readStringList(Map<String, Object> metadata, String key) {
+        Object value = metadata.get(key);
+        if (value instanceof List<?> list && !list.isEmpty()) {
+            List<String> result = list.stream()
+                    .filter(item -> item instanceof String)
+                    .map(item -> ((String) item).trim())
+                    .toList();
+            return result.isEmpty() ? null : result;
+        }
+        return null;
     }
 
     /** 从元数据中读取文件名，优先读取 "fileName"，回退读取 "documentName" */

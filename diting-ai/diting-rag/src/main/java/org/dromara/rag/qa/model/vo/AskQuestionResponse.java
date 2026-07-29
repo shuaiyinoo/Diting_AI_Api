@@ -80,12 +80,14 @@ public record AskQuestionResponse(
     /**
      * 引用来源信息，记录回答所依据的文档切片。
      *
-     * @param documentId 文档 ID
-     * @param chunkId    文档切片 ID
-     * @param chunkIndex 切片在文档中的序号（从 0 开始）
-     * @param fileName   来源文件名
-     * @param score      检索相关性评分
-     * @param snippet    文本摘要片段（当前未使用，保留字段）
+     * @param documentId      文档 ID
+     * @param chunkId         文档切片 ID
+     * @param chunkIndex      切片在文档中的序号（从 0 开始）
+     * @param fileName        来源文件名
+     * @param score           检索相关性评分
+     * @param snippet         文本摘要片段（当前未使用，保留字段）
+     * @param retrievalSource 检索来源：VECTOR / KEYWORD / GRAPH / BOTH
+     * @param graphEntities   图谱检索命中时关联的实体名列表（仅图谱来源时有值）
      */
     public record Citation(
             Long documentId,
@@ -93,8 +95,17 @@ public record AskQuestionResponse(
             Integer chunkIndex,
             String fileName,
             double score,
-            String snippet
+            String snippet,
+            String retrievalSource,
+            List<String> graphEntities
     ) {
+        /**
+         * 兼容旧字段的构造器（不含检索来源与图谱实体）。
+         */
+        public Citation(Long documentId, Long chunkId, Integer chunkIndex,
+                        String fileName, double score, String snippet) {
+            this(documentId, chunkId, chunkIndex, fileName, score, snippet, null, null);
+        }
     }
 
     /** 本次回答的证据覆盖概览，用于解释模型实际看到了哪些文档和切片。 */
@@ -127,7 +138,18 @@ public record AskQuestionResponse(
             Integer endChunkIndex,
             double score,
             String retrievalSource,
-            String snippet
+            String snippet,
+            /** 图谱检索命中时关联的实体名列表（仅图谱来源时有值） */
+            List<String> graphEntities
     ) {
+        /**
+         * 兼容旧字段的构造器（不含图谱实体）。
+         */
+        public EvidenceSnippet(String evidenceId, Long chunkId, Integer chunkIndex,
+                               Integer startChunkIndex, Integer endChunkIndex,
+                               double score, String retrievalSource, String snippet) {
+            this(evidenceId, chunkId, chunkIndex, startChunkIndex, endChunkIndex,
+                    score, retrievalSource, snippet, null);
+        }
     }
 }

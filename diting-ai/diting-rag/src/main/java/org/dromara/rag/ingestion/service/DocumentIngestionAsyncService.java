@@ -113,9 +113,13 @@ public class DocumentIngestionAsyncService {
         log.info("开始异步执行文档ETL: documentId={}, groupId={}", documentId, groupId);
         cleanupProcessingArtifacts(documentId, groupId);
         documentIngestionProcessor.process(documentId, groupId);
-        syncSearchIndex(document);
+        List<DocumentChunkEntity> chunks = documentChunkMapper.selectByDocumentId(document.getId());
+        syncSearchIndex(document, chunks);
         markDocumentStatus(documentId, groupId, DocumentStatus.READY.name(), null, LocalDateTime.now());
         log.info("异步文档ETL完成: documentId={}, groupId={}, status={}", documentId, groupId, DocumentStatus.READY.name());
+
+        // 知识图谱摄入改为后台异步执行，避免阻塞文档状态流转（文档已置为 READY）
+        documentIngestionProcessor.ingestKnowledgeGraph(documentId, groupId, chunks, document.getFileName());
     }
 
     /**
@@ -200,9 +204,8 @@ public class DocumentIngestionAsyncService {
      *
      * @param document 文档实体
      */
-    private void syncSearchIndex(DocumentEntity document) {
+    private void syncSearchIndex(DocumentEntity document, List<DocumentChunkEntity> chunks) {
         log.info("开始同步ES搜索索引: documentId={}, fileName={}", document.getId(), document.getFileName());
-        List<DocumentChunkEntity> chunks = documentChunkMapper.selectByDocumentId(document.getId());
         elasticsearchChunkIndexService.indexReadyChunks(document.getFileName(), chunks);
         log.info("ES搜索索引同步完成: documentId={}, indexedChunks={}", document.getId(), chunks.size());
     }

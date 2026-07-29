@@ -1,2 +1,5 @@
 # 编译产物（Maven 各模块的 target 目录）
 **/target/
+
+# flatten-maven-plugin 自动生成的 POM 副本
+**/.flattened-pom.xml

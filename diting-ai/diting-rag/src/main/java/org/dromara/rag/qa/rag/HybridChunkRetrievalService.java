@@ -427,6 +427,9 @@ public class HybridChunkRetrievalService {
         metadata.put("vectorScore", cluster.vectorScore());
         metadata.put("keywordScore", cluster.keywordScore());
         metadata.put("hybridScore", cluster.rankingScore());
+        if (!cluster.graphEntities().isEmpty()) {
+            metadata.put("graphEntities", cluster.graphEntities());
+        }
         String evidenceText = buildEvidenceWindow(row, cluster, chunkWindowCache);
         if (!StringUtils.hasText(evidenceText)) {
             return null;
@@ -638,6 +641,8 @@ public class HybridChunkRetrievalService {
         private boolean keywordMatched;
         /** 是否在图谱检索中命中 */
         private boolean graphMatched;
+        /** 图谱检索命中时关联的实体名集合 */
+        private final Set<String> graphEntities = new LinkedHashSet<>();
 
         private RetrievalCandidate(Long documentId, Long chunkId, Integer chunkIndex) {
             this.documentId = documentId;
@@ -657,7 +662,11 @@ public class HybridChunkRetrievalService {
 
         /** 从图谱检索命中结果创建候选项 */
         static RetrievalCandidate fromGraphHit(GraphHit hit) {
-            return new RetrievalCandidate(hit.documentId(), hit.chunkId(), hit.chunkIndex());
+            RetrievalCandidate candidate = new RetrievalCandidate(hit.documentId(), hit.chunkId(), hit.chunkIndex());
+            if (hit.mentionedEntities() != null) {
+                candidate.graphEntities.addAll(hit.mentionedEntities());
+            }
+            return candidate;
         }
 
         /** 合并向量检索命中：更新评分并累加 RRF 分数 */
@@ -679,6 +688,9 @@ public class HybridChunkRetrievalService {
             this.graphMatched = true;
             this.graphScore = Math.max(this.graphScore, hit.score());
             this.rankingScore += reciprocalRank(rank);
+            if (hit.mentionedEntities() != null) {
+                this.graphEntities.addAll(hit.mentionedEntities());
+            }
         }
 
         Long documentId() { return documentId; }
@@ -736,6 +748,8 @@ public class HybridChunkRetrievalService {
         private boolean hasKeywordSource;
         /** 类簇是否包含图谱检索命中的成员 */
         private boolean hasGraphSource;
+        /** 类簇内所有图谱命中成员关联的实体名集合 */
+        private final Set<String> graphEntities = new LinkedHashSet<>();
 
         private RetrievalCluster(RetrievalCandidate seed) {
             this.documentId = seed.documentId();
@@ -763,6 +777,7 @@ public class HybridChunkRetrievalService {
             hasKeywordSource = hasKeywordSource || "KEYWORD".equals(candidate.source())
                     || "BOTH".equals(candidate.source());
             hasGraphSource = hasGraphSource || "GRAPH".equals(candidate.source());
+            graphEntities.addAll(candidate.graphEntities);
             if (primaryCandidate == null
                     || candidate.rankingScore() > primaryCandidate.rankingScore()
                     || (candidate.rankingScore() == primaryCandidate.rankingScore()
@@ -797,6 +812,11 @@ public class HybridChunkRetrievalService {
 
         double graphScore() {
             return graphScore;
+        }
+
+        /** 获取类簇内图谱命中关联的实体名列表 */
+        List<String> graphEntities() {
+            return List.copyOf(graphEntities);
         }
 
         /** 获取扩展后的起始切片序号（向前扩展 neighborWindow 个切片，最小为 0） */

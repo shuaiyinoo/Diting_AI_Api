@@ -281,6 +281,15 @@ spring:
         model: ${AI_CHAT_MODEL:deepseek-v4-flash}
     ollama:
       base-url: ${AI_OLLAMA_BASE-URL:http://localhost:11434}
+      # Ollama HTTP 请求读超时（秒）。本地 qwen3/bge 模型推理慢，默认仅 10s 会直接超时；
+      # 该值由代码读取并应用到 embedding 与三元组抽取所用的 Ollama 客户端（见 *Configuration）。
+      request-timeout-seconds: ${AI_OLLAMA_TIMEOUT:300}
+      chat:
+        # 三元组抽取使用本地 Ollama 模型（需提前 `ollama pull qwen3:4b-instruct-2507-q4_K_M`）
+        model: ${AI_GRAPH_MODEL:qwen3:4b-instruct-2507-q4_K_M}
+        # 关闭 qwen3 的思考链输出，避免 <think:6124c78e>...</think:6124c78e> 污染 JSON 解析
+        options:
+          think: false
       embedding:
         model: ${AI_EMBEDDING_MODEL:qllama/bge-small-zh-v1.5}
     vectorstore:
@@ -324,8 +333,12 @@ graphrag:
     min-entity-score: 0.5
     extraction:
       enabled: ${NEO4J_EXTRACTION_ENABLED:true}
-      batch-size: 5
+      # 本地 Ollama 模型并发调用会卡死，三元组抽取必须严格串行（一次仅一个请求）
+      # batch-size 仅作语义保留，实际抽取已改为逐块串行，请勿设置 > 1
+      batch-size: 1
       max-retries: 3
+      # 单次 LLM 调用超时（秒），需 > ollama request-timeout 以便一次抽取能完整返回
+      call-timeout-seconds: 300
     hybrid:
       vector-weight: 0.4
       keyword-weight: 0.3

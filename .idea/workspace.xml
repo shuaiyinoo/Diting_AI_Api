@@ -5,31 +5,150 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="aee7de16-764d-4cca-83ed-67398e386dd4" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/chat/GraphChatService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/config/TripleExtractionConfiguration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/controller/GraphController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/model/vo/EntityDetailVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/model/vo/EntityPageVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/model/vo/GraphChatVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/model/vo/GraphStatisticsVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/model/vo/GraphVisualizationVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/service/GraphQueryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/resources/prompts/neo4j/graph-chat-system.st" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/resources/prompts/neo4j/graph-chat-user.st" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/sys-error.2026-07-23.log.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/sys-error.2026-07-24.log.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/sys-info.2026-07-23.log.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/sys-info.2026-07-24.log.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/fulltext-1.0/9/1/_3q.cfe" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/fulltext-1.0/9/1/_3q.cfs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/fulltext-1.0/9/1/_3q.si" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/fulltext-1.0/9/1/segments_5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/vector-2.0/10/1/segments_5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/sql/mysql/graph_menu.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/script/sql/postgres/graph_menu.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_AR.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_AR.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_DE.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_DE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_EN.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_EN.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_ES.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_ES.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_FR.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_FR.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_JA.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_JA.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_KO.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_KO.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_PT.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_PT.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_RU.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_RU.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_VI.md" beforeDir="false" afterPath="$PROJECT_DIR$/readmes/README_VI.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/diting-admin/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-admin/src/main/java/org/dromara/DromaraApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/src/main/java/org/dromara/DromaraApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-admin/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-admin/src/main/resources/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/.flattened-pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/.flattened-pom.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/config/DocumentIngestionConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/config/DocumentIngestionConfiguration.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/DocumentIngestionAsyncService.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/DocumentIngestionAsyncService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/DocumentIngestionProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/DocumentIngestionProcessor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/EtlDocumentIngestionProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/EtlDocumentIngestionProcessor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/pipeline/parser/TikaDocumentParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/pipeline/parser/TikaDocumentParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/config/Neo4jPromptConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/config/Neo4jPromptConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/extraction/TripleExtractionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/extraction/TripleExtractionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/config/QaChatClientConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/config/QaChatClientConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/model/vo/AskQuestionResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/model/vo/AskQuestionResponse.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/rag/HybridChunkRetrievalService.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/rag/HybridChunkRetrievalService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/support/CitationAssembler.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/support/CitationAssembler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/support/EvidenceOverviewAssembler.java" beforeDir="false" afterPath="$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/qa/support/EvidenceOverviewAssembler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-api/.flattened-pom.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/diting-common/.flattened-pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/diting-extend/.flattened-pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/diting-modules/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-core/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-doc/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-elasticsearch/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-encrypt/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-excel/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-job/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-json/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-log/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mail/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mqtt/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-mybatis/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-oss/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-push/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-redis/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-satoken/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-security/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-sensitive/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-sms/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-social/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-translation/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-common/diting-common-web/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-extend/diting-monitor-admin/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-extend/diting-snailai-server/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-extend/diting-snailjob-server/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-gen/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-job/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diting-modules/diting-system/.flattened-pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-console.2026-07-22.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-console.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-console.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-error.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-error.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/sys-info.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/sys-info.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/id-buffer.tmp.0" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.counts.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.counts.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.indexstats.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.indexstats.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.labeltokenstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.labeltokenstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.labeltokenstore.db.names.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.labeltokenstore.db.names.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db.labels.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.nodestore.db.labels.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.arrays.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.arrays.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.keys" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.keys" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.keys.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.index.keys.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.strings" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.strings" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.strings.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.propertystore.db.strings.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipgroupstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipgroupstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipgroupstore.degrees.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipgroupstore.degrees.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipstore.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipstore.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshipstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.names" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.names" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.names.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.relationshiptypestore.db.names.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.schemastore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/neostore.schemastore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/fulltext-1.0/9/1/segments_2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/3/index-3" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/3/index-3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/5/index-5" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/5/index-5" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/7/index-7" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/range-1.0/7/index-7" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/token-lookup-1.0/1/index-1" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/token-lookup-1.0/1/index-1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/token-lookup-1.0/2/index-2" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/token-lookup-1.0/2/index-2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/neo4j/schema/index/vector-2.0/10/1/segments_2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/id-buffer.tmp.0" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.counts.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.counts.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.indexstats.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.indexstats.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.labeltokenstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.labeltokenstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.labeltokenstore.db.names.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.labeltokenstore.db.names.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.nodestore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.nodestore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.nodestore.db.labels.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.nodestore.db.labels.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.arrays.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.arrays.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.index.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.index.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.index.keys.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.index.keys.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.strings.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.propertystore.db.strings.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipgroupstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipgroupstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipgroupstore.degrees.db" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipgroupstore.degrees.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipstore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshipstore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshiptypestore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshiptypestore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshiptypestore.db.names.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.relationshiptypestore.db.names.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.schemastore.db.id" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/neostore.schemastore.db.id" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/3/index-3" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/3/index-3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/4/index-4" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/4/index-4" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/7/index-7" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/7/index-7" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/8/index-8" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/8/index-8" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/9/index-9" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/range-1.0/9/index-9" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/token-lookup-1.0/1/index-1" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/token-lookup-1.0/1/index-1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/token-lookup-1.0/2/index-2" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/databases/system/schema/index/token-lookup-1.0/2/index-2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/dbms/auth.ini" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/dbms/auth.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/neo4j/checkpoint.0" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/neo4j/checkpoint.0" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/neo4j/neostore.transaction.db.0" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/neo4j/neostore.transaction.db.0" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/system/checkpoint.0" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/data/transactions/system/checkpoint.0" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/logs/debug.log" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/logs/debug.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/docker/neo4j/logs/neo4j.log" beforeDir="false" afterPath="$PROJECT_DIR$/script/docker/neo4j/logs/neo4j.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,9 +209,13 @@
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/mac/Library/Application Support/JetBrains/IntelliJIdea2026.1/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/readmes" />
@@ -177,11 +300,35 @@
       <workItem from="1783996575525" duration="4983000" />
       <workItem from="1784528817235" duration="1550000" />
       <workItem from="1784594569720" duration="18437000" />
-      <workItem from="1784800854565" duration="3279000" />
+      <workItem from="1784800854565" duration="14459000" />
+      <workItem from="1785213287741" duration="1048000" />
+      <workItem from="1785307186887" duration="4709000" />
+      <workItem from="1785329601940" duration="380000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/DocumentIngestionAsyncService.java</url>
+          <line>111</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/neo4j/extraction/TripleExtractionService.java</url>
+          <line>111</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/diting-ai/diting-rag/src/main/java/org/dromara/rag/ingestion/service/EtlDocumentIngestionProcessor.java</url>
+          <line>209</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -17,6 +17,7 @@ import org.dromara.rag.neo4j.extraction.ExtractionResult;
 import org.dromara.rag.neo4j.extraction.TripleExtractionService;
 import org.dromara.rag.neo4j.graph.GraphWriteService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Async;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
 import org.springframework.beans.factory.annotation.Value;
@@ -170,9 +171,29 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
         log.info("向量写入完成: documentId={}, groupId={}, vectorChunks={}",
                 documentId, groupId, chunks.size());
 
-        // 知识图谱写入（可选，由配置控制）
-        if (extractionEnabled && tripleExtractionService != null && graphWriteService != null) {
-            ingestKnowledgeGraph(documentId, groupId, chunks, documentEntity.getFileName());
+        // 知识图谱写入（可选）已移至文档置为 READY 之后异步执行，
+        // 由 DocumentIngestionAsyncService 调用 ingestKnowledgeGraph(...) 触发，避免阻塞状态流转。
+    }
+
+    /**
+     * 异步知识图谱摄入入口（由 {@code DocumentIngestionAsyncService} 在文档 READY 后调用）。
+     * <p>
+     * 在后台线程执行三元组抽取与 Neo4j 写入；任何异常仅记录警告日志，不影响主流程。
+     * </p>
+     */
+    @Override
+    @Async
+    public void ingestKnowledgeGraph(Long documentId, Long groupId,
+                                     List<DocumentChunkEntity> chunks, String fileName) {
+        if (!extractionEnabled || tripleExtractionService == null || graphWriteService == null) {
+            return;
+        }
+        try {
+            ingestKnowledgeGraphInternal(documentId, groupId, chunks, fileName);
+        } catch (Exception e) {
+            // 图谱写入失败不中断主流程
+            log.warn("知识图谱摄入失败（不影响主流程）: documentId={}, groupId={}, reason={}",
+                    documentId, groupId, e.getMessage());
         }
     }
 
@@ -183,8 +204,8 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
      * 此步骤失败不会中断主流程，仅记录警告日志。
      * </p>
      */
-    private void ingestKnowledgeGraph(Long documentId, Long groupId,
-                                       List<DocumentChunkEntity> chunks, String fileName) {
+    private void ingestKnowledgeGraphInternal(Long documentId, Long groupId,
+                                              List<DocumentChunkEntity> chunks, String fileName) {
         try {
             log.info("开始知识图谱摄入: documentId={}, groupId={}, chunkCount={}",
                     documentId, groupId, chunks.size());

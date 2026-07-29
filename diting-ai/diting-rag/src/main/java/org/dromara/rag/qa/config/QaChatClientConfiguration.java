@@ -2,6 +2,7 @@ package org.dromara.rag.qa.config;
 
 import org.dromara.rag.qa.rag.ReadyChunkDocumentRetriever;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter;
@@ -26,19 +27,25 @@ public class QaChatClientConfiguration {
      * 默认配置系统提示词和 RAG 检索增强顾问，
      * 使得每次问答请求自动触发知识库检索并将结果注入上下文。
      * </p>
+     * <p>
+     * <strong>注意：</strong>这里显式注入 {@code openAiChatModel} 并创建独立的
+     * {@link ChatClient.Builder}，而非复用容器共享的 {@code chatClientBuilder} Bean。
+     * 否则 {@code defaultAdvisors(qaRetrievalAdvisor)} 会污染共享 Builder，
+     * 导致 Assistant/三元组抽取等其他模块错误地继承 RAG 检索顾问。
+     * </p>
      *
-     * @param chatClientBuilder      Spring AI 提供的 ChatClient 构造器
+     * @param openAiChatModel        OpenAI（DeepSeek）大模型，由 Spring AI 自动配置
      * @param qaSystemPromptTemplate 系统提示词模板，定义模型的角色和回答规范
      * @param qaRetrievalAdvisor      RAG 检索增强顾问
      * @return 配置完成的 ChatClient 实例
      */
     @Bean
     public ChatClient qaChatClient(
-            ChatClient.Builder chatClientBuilder,
+            @Qualifier("openAiChatModel") ChatModel openAiChatModel,
             @Qualifier("qaSystemPromptTemplate") PromptTemplate qaSystemPromptTemplate,
             @Qualifier("qaRetrievalAdvisor") RetrievalAugmentationAdvisor qaRetrievalAdvisor
     ) {
-        return chatClientBuilder
+        return ChatClient.builder(openAiChatModel)
                 .defaultSystem(qaSystemPromptTemplate.getTemplate())
                 .defaultAdvisors(qaRetrievalAdvisor)
                 .build();
