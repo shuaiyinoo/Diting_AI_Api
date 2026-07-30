@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.rag.neo4j.extraction.TripleExtractionTaskMapper">
+
+    <insert id="insertBatch">
+        insert into rag_triple_extraction_tasks (
+            id,
+            document_id,
+            group_id,
+            user_id,
+            chunk_id,
+            chunk_index,
+            triple_json,
+            triple_count,
+            entity_count,
+            status,
+            error_message,
+            extracted_at,
+            del_flag,
+            create_dept,
+            create_by,
+            create_time,
+            update_time
+        ) values
+        <foreach collection="tasks" item="task" separator=",">
+            (
+                #{task.id},
+                #{task.documentId},
+                #{task.groupId},
+                #{task.userId},
+                #{task.chunkId},
+                #{task.chunkIndex},
+                #{task.tripleJson},
+                #{task.tripleCount},
+                #{task.entityCount},
+                #{task.status},
+                #{task.errorMessage},
+                #{task.extractedAt},
+                '0',
+                #{task.createDept},
+                #{task.createBy},
+                #{task.createTime},
+                #{task.updateTime}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByDocumentId">
+        delete from rag_triple_extraction_tasks
+        where document_id = #{documentId}
+    </delete>
+
+    <select id="selectByDocumentId"
+            resultType="org.dromara.rag.neo4j.extraction.TripleExtractionTaskEntity">
+        select id,
+               document_id    as documentId,
+               group_id       as groupId,
+               user_id        as userId,
+               chunk_id       as chunkId,
+               chunk_index    as chunkIndex,
+               triple_json    as tripleJson,
+               triple_count   as tripleCount,
+               entity_count   as entityCount,
+               status,
+               error_message  as errorMessage,
+               extracted_at   as extractedAt,
+               del_flag       as delFlag,
+               create_time    as createTime,
+               update_time    as updateTime
+        from rag_triple_extraction_tasks
+        where document_id = #{documentId}
+        order by chunk_index asc
+    </select>
+
+    <select id="selectProgressByDocumentId" resultType="map">
+        select count(1)                                              as totalChunks,
+               sum(case when status = 'SUCCESS' then 1 else 0 end)  as successCount,
+               sum(case when status = 'FAILED' then 1 else 0 end)   as failedCount,
+               sum(case when status = 'EXTRACTING' then 1 else 0 end) as extractingCount,
+               sum(case when status = 'PENDING' then 1 else 0 end)  as pendingCount
+        from rag_triple_extraction_tasks
+        where document_id = #{documentId}
+    </select>
+
+    <select id="selectSuccessByDocumentId"
+            resultType="org.dromara.rag.neo4j.extraction.TripleExtractionTaskEntity">
+        select id,
+               document_id    as documentId,
+               group_id       as groupId,
+               user_id        as userId,
+               chunk_id       as chunkId,
+               chunk_index    as chunkIndex,
+               triple_json    as tripleJson,
+               triple_count   as tripleCount,
+               entity_count   as entityCount,
+               status,
+               error_message  as errorMessage,
+               extracted_at   as extractedAt,
+               del_flag       as delFlag,
+               create_time    as createTime,
+               update_time    as updateTime
+        from rag_triple_extraction_tasks
+        where document_id = #{documentId}
+          and status = 'SUCCESS'
+        order by chunk_index asc
+    </select>
+
+    <select id="selectProgressByDocumentIds" resultType="map">
+        select document_id                                            as documentId,
+               count(1)                                               as totalChunks,
+               sum(case when status = 'SUCCESS' then 1 else 0 end)   as successCount,
+               sum(case when status = 'FAILED' then 1 else 0 end)    as failedCount,
+               sum(case when status = 'EXTRACTING' then 1 else 0 end) as extractingCount,
+               sum(case when status = 'PENDING' then 1 else 0 end)   as pendingCount
+        from rag_triple_extraction_tasks
+        where document_id in
+        <foreach collection="documentIds" item="docId" open="(" separator="," close=")">
+            #{docId}
+        </foreach>
+        group by document_id
+    </select>
+
+    <!--
+        查询所有 READY 文档中三元抽取未完成的 documentId：
+        1. 文档没有三元抽取记录（从未触发）
+        2. 文档有 PENDING/EXTRACTING/FAILED 状态的记录（中途中断或部分失败）
+    -->
+    <select id="selectDocumentsNeedingTripleExtraction" resultType="java.lang.Long">
+        select d.id
+        from rag_documents d
+        left join rag_triple_extraction_tasks t on t.document_id = d.id
+        where d.status = 'READY'
+          and d.del_flag = '0'
+        group by d.id
+        having count(t.id) = 0
+            or sum(case when t.status in ('PENDING', 'EXTRACTING', 'FAILED') then 1 else 0 end) > 0
+    </select>
+
+</mapper>

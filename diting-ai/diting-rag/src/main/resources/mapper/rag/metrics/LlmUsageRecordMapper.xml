@@ -48,7 +48,8 @@
                 ELSE COALESCE(SUM(total_tokens), 0)
             END AS avgTpm
         FROM rag_llm_usage_records
-        WHERE create_time >= #{startTime}
+        WHERE del_flag = '0'
+          AND create_time >= #{startTime}
         <if test="userId != null">
             AND user_id = #{userId}
         </if>
@@ -65,7 +66,8 @@
             COALESCE(SUM(total_tokens), 0) AS tokens,
             COALESCE(SUM(cost_amount), 0) AS cost
         FROM rag_llm_usage_records
-        WHERE create_time >= #{startTime}
+        WHERE del_flag = '0'
+          AND create_time >= #{startTime}
         <if test="module != null and module != ''">
             AND module = #{module}
         </if>
@@ -83,7 +85,8 @@
             COALESCE(SUM(r.cost_amount), 0) AS totalCost
         FROM rag_llm_usage_records r
         LEFT JOIN sys_user u ON u.user_id = r.user_id
-        WHERE r.create_time >= #{startTime}
+        WHERE r.del_flag = '0'
+          AND r.create_time >= #{startTime}
         GROUP BY r.user_id, u.nick_name
         ORDER BY totalTokens DESC
         LIMIT #{limit}
@@ -99,7 +102,8 @@
             COALESCE(SUM(r.cost_amount), 0) AS totalCost
         FROM rag_llm_usage_records r
         LEFT JOIN rag_groups g ON g.id = r.group_id
-        WHERE r.create_time >= #{startTime}
+        WHERE r.del_flag = '0'
+          AND r.create_time >= #{startTime}
           AND r.group_id IS NOT NULL
         GROUP BY r.group_id, g.group_name
         ORDER BY totalTokens DESC

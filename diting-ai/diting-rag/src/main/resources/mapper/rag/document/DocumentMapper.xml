@@ -19,11 +19,33 @@
                d.uploader_user_id as uploaderUserId,
                u.user_name as uploaderUserCode,
                u.nick_name as uploaderDisplayName,
-               d.preview_text as previewText
+               d.preview_text as previewText,
+               coalesce(ext_stats.total_chunks, 0) as tripleTotalChunks,
+               coalesce(ext_stats.success_count, 0) as tripleSuccessCount,
+               coalesce(ext_stats.failed_count, 0) as tripleFailedCount,
+               case
+                   when ext_stats.total_chunks is null or ext_stats.total_chunks = 0 then 'NONE'
+                   when ext_stats.extracting_count > 0 then 'EXTRACTING'
+                   when ext_stats.pending_count > 0 then 'PENDING'
+                   when ext_stats.failed_count > 0 and ext_stats.success_count > 0 then 'PARTIAL'
+                   when ext_stats.failed_count > 0 then 'FAILED'
+                   when ext_stats.success_count = ext_stats.total_chunks then 'SUCCESS'
+                   else 'NONE'
+               end as tripleStatus
         from rag_documents d
         inner join sys_user u on u.user_id = d.uploader_user_id
         inner join rag_groups g on g.id = d.group_id
         inner join rag_group_memberships gm on gm.group_id = d.group_id
+        left join (
+            select document_id,
+                   count(1) as total_chunks,
+                   sum(case when status = 'SUCCESS' then 1 else 0 end) as success_count,
+                   sum(case when status = 'FAILED' then 1 else 0 end) as failed_count,
+                   sum(case when status = 'EXTRACTING' then 1 else 0 end) as extracting_count,
+                   sum(case when status = 'PENDING' then 1 else 0 end) as pending_count
+            from rag_triple_extraction_tasks
+            group by document_id
+        ) ext_stats on ext_stats.document_id = d.id
         where d.del_flag = '0'
           and g.status = 'ACTIVE'
           and gm.user_id = #{currentUserId}

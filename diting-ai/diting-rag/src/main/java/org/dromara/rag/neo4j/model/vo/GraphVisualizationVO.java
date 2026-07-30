@@ -2,7 +2,10 @@ package org.dromara.rag.neo4j.model.vo;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 图谱可视化数据 VO。
@@ -64,5 +67,30 @@ public record GraphVisualizationVO(
             String relation,
             double confidence
     ) {
+    }
+
+    /**
+     * 对边列表按 source + target + relation 去重。
+     * <p>
+     * 当出现重复边时，保留置信度（confidence）最高的一条。
+     * 保持原始顺序（首次出现的顺序）。
+     * </p>
+     *
+     * @param edges 原始边列表，可能包含重复项
+     * @return 去重后的边列表
+     */
+    public static List<Edge> deduplicateEdges(List<Edge> edges) {
+        if (edges == null || edges.size() <= 1) {
+            return edges;
+        }
+        Map<String, Edge> dedupMap = new LinkedHashMap<>();
+        for (Edge edge : edges) {
+            String key = edge.source() + "|" + edge.target() + "|" + edge.relation();
+            Edge existing = dedupMap.get(key);
+            if (existing == null || edge.confidence() > existing.confidence()) {
+                dedupMap.put(key, edge);
+            }
+        }
+        return new ArrayList<>(dedupMap.values());
     }
 }

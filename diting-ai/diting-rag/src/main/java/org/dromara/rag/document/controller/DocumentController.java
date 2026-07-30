@@ -17,6 +17,8 @@ import org.dromara.rag.document.service.DocumentDownloadService;
 import org.dromara.rag.document.service.DocumentPreviewService;
 import org.dromara.rag.document.service.DocumentQueryService;
 import org.dromara.rag.document.service.DocumentUploadService;
+import org.dromara.rag.neo4j.extraction.TripleExtractionOrchestrator;
+import org.dromara.rag.neo4j.extraction.TripleExtractionProgressVO;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
@@ -56,6 +58,8 @@ public class DocumentController {
     private final DocumentPreviewService documentPreviewService;
     /** 文档下载服务 */
     private final DocumentDownloadService documentDownloadService;
+    /** 三元组抽取编排服务 */
+    private final TripleExtractionOrchestrator tripleExtractionOrchestrator;
 
     /**
      * 构造文档控制器，注入所有拆分后的文档服务和当前用户服务。
@@ -64,12 +68,14 @@ public class DocumentController {
                               DocumentQueryService documentQueryService,
                               DocumentDeleteService documentDeleteService,
                               DocumentPreviewService documentPreviewService,
-                              DocumentDownloadService documentDownloadService) {
+                              DocumentDownloadService documentDownloadService,
+                              TripleExtractionOrchestrator tripleExtractionOrchestrator) {
         this.documentUploadService = documentUploadService;
         this.documentQueryService = documentQueryService;
         this.documentDeleteService = documentDeleteService;
         this.documentPreviewService = documentPreviewService;
         this.documentDownloadService = documentDownloadService;
+        this.tripleExtractionOrchestrator = tripleExtractionOrchestrator;
     }
 
     /**
@@ -258,5 +264,19 @@ public class DocumentController {
                                 + URLEncoder.encode(downloadInfo.getFileName(), StandardCharsets.UTF_8)
                                 + "\"")
                 .body(resource);
+    }
+
+    /**
+     * 查询文档的三元组抽取进度。
+     *
+     * <p>返回该文档所有 chunk 的抽取状态统计，包括总块数、成功/失败/处理中数量和整体状态。</p>
+     *
+     * @param documentId 文档 ID
+     * @return 三元组抽取进度
+     */
+    @GetMapping("/{documentId}/triple-progress")
+    public R<TripleExtractionProgressVO> getTripleExtractionProgress(
+            @PathVariable Long documentId) {
+        return R.ok(tripleExtractionOrchestrator.getProgress(documentId));
     }
 }

@@ -3,3 +3,11 @@
 
 # flatten-maven-plugin 自动生成的 POM 副本
 **/.flattened-pom.xml
+
+# Neo4j Docker 运行时数据（保留目录下的配置文件）
+**/script/docker/neo4j/data/
+**/script/docker/neo4j/logs/
+**/script/docker/neo4j/plugins/
+
+# 项目运行时日志
+**/logs

@@ -11,6 +11,7 @@ import org.dromara.rag.ingestion.vector.VectorIngestionService;
 import org.dromara.rag.engine.storage.ObjectStorageService;
 import org.dromara.rag.ingestion.service.pipeline.transformer.ChunkingProperties;
 import org.dromara.rag.neo4j.extraction.EntityMerger;
+import org.dromara.rag.neo4j.extraction.TripleExtractionOrchestrator;
 import org.dromara.rag.neo4j.extraction.TripleExtractionService;
 import org.dromara.rag.neo4j.graph.GraphWriteService;
 import org.springframework.ai.ollama.api.OllamaApi;
@@ -119,7 +120,8 @@ public class DocumentIngestionConfiguration {
             ObjectProvider<VectorIngestionService> vectorServiceProvider,
             ObjectProvider<TripleExtractionService> tripleExtractionServiceProvider,
             ObjectProvider<GraphWriteService> graphWriteServiceProvider,
-            ObjectProvider<EntityMerger> entityMergerProvider
+            ObjectProvider<EntityMerger> entityMergerProvider,
+            ObjectProvider<TripleExtractionOrchestrator> tripleExtractionOrchestratorProvider
     ) {
         return new EtlDocumentIngestionProcessor(
                 requireBean(documentMapperProvider, DocumentMapper.class),
@@ -131,7 +133,8 @@ public class DocumentIngestionConfiguration {
                 requireBean(vectorServiceProvider, VectorIngestionService.class),
                 tripleExtractionServiceProvider.getIfAvailable(),
                 graphWriteServiceProvider.getIfAvailable(),
-                entityMergerProvider.getIfAvailable()
+                entityMergerProvider.getIfAvailable(),
+                tripleExtractionOrchestratorProvider.getIfAvailable()
         );
     }
 

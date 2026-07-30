@@ -92,6 +92,13 @@
             <version>3.2.3</version>
         </dependency>
 
+        <!-- JSON 修复：自动修复 LLM 生成的异常 JSON（缺括号、多余逗号、未转义引号等） -->
+        <dependency>
+            <groupId>io.github.haibiiin</groupId>
+            <artifactId>json-repair</artifactId>
+            <version>0.4.0</version>
+        </dependency>
+
         <!-- MinIO 对象存储 SDK -->
         <dependency>
             <groupId>io.minio</groupId>

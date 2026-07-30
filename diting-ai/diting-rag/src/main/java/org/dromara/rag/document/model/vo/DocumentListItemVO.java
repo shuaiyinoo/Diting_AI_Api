@@ -55,4 +55,16 @@ public class DocumentListItemVO {
 
     /** 文档预览文本摘要（前端列表页展示用） */
     private String previewText;
+
+    /** 三元组抽取状态摘要：NONE | PENDING | EXTRACTING | SUCCESS | PARTIAL | FAILED */
+    private String tripleStatus;
+
+    /** 三元组抽取总块数 */
+    private Integer tripleTotalChunks;
+
+    /** 三元组抽取成功数 */
+    private Integer tripleSuccessCount;
+
+    /** 三元组抽取失败数 */
+    private Integer tripleFailedCount;
 }

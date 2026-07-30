@@ -333,6 +333,58 @@ CREATE INDEX IF NOT EXISTS idx_chunk_document ON rag_document_chunks (document_i
 CREATE INDEX IF NOT EXISTS idx_chunk_group ON rag_document_chunks (group_id);
 
 
+-- ===================================================
+-- 三元组抽取任务表（逐 chunk 记录抽取状态）
+-- ===================================================
+
+CREATE TABLE IF NOT EXISTS rag_triple_extraction_tasks (
+    id                  BIGINT          PRIMARY KEY,
+    document_id         BIGINT          NOT NULL,
+    group_id            BIGINT          NOT NULL,
+    user_id             BIGINT          NOT NULL,
+    chunk_id            BIGINT          NOT NULL,
+    chunk_index         INTEGER         NOT NULL DEFAULT 0,
+    triple_json         TEXT,
+    triple_count        INTEGER         NOT NULL DEFAULT 0,
+    entity_count        INTEGER         NOT NULL DEFAULT 0,
+    status              VARCHAR(16)     NOT NULL DEFAULT 'PENDING',
+    error_message       TEXT,
+    extracted_at        TIMESTAMP,
+    del_flag            CHAR(1)         DEFAULT '0',
+    create_dept         BIGINT,
+    create_by           BIGINT,
+    create_time         TIMESTAMP,
+    update_by           BIGINT,
+    update_time         TIMESTAMP,
+
+    CONSTRAINT fk_triple_ext_document FOREIGN KEY (document_id) REFERENCES rag_documents (id),
+    CONSTRAINT fk_triple_ext_group    FOREIGN KEY (group_id)    REFERENCES rag_groups (id),
+    CONSTRAINT fk_triple_ext_chunk    FOREIGN KEY (chunk_id)    REFERENCES rag_document_chunks (id),
+    CONSTRAINT fk_triple_ext_user     FOREIGN KEY (user_id)     REFERENCES sys_user (user_id)
+);
+
+COMMENT ON TABLE  rag_triple_extraction_tasks                    IS '三元组抽取任务表（逐 chunk 记录抽取状态）';
+COMMENT ON COLUMN rag_triple_extraction_tasks.id                 IS '主键';
+COMMENT ON COLUMN rag_triple_extraction_tasks.document_id        IS '所属文档 ID';
+COMMENT ON COLUMN rag_triple_extraction_tasks.group_id           IS '所属群组 ID';
+COMMENT ON COLUMN rag_triple_extraction_tasks.user_id            IS '触发抽取的用户 ID';
+COMMENT ON COLUMN rag_triple_extraction_tasks.chunk_id           IS '关联切片 ID';
+COMMENT ON COLUMN rag_triple_extraction_tasks.chunk_index        IS '切片在文档中的序号';
+COMMENT ON COLUMN rag_triple_extraction_tasks.triple_json        IS 'LLM 抽取的三元组 JSON 原文';
+COMMENT ON COLUMN rag_triple_extraction_tasks.triple_count       IS '抽取的三元组数量';
+COMMENT ON COLUMN rag_triple_extraction_tasks.entity_count       IS '抽取的实体数量';
+COMMENT ON COLUMN rag_triple_extraction_tasks.status             IS '抽取状态：PENDING | EXTRACTING | SUCCESS | FAILED';
+COMMENT ON COLUMN rag_triple_extraction_tasks.error_message      IS '抽取失败时的错误信息';
+COMMENT ON COLUMN rag_triple_extraction_tasks.extracted_at       IS '抽取完成时间';
+
+CREATE INDEX IF NOT EXISTS idx_triple_ext_document
+    ON rag_triple_extraction_tasks (document_id, status);
+CREATE INDEX IF NOT EXISTS idx_triple_ext_group
+    ON rag_triple_extraction_tasks (group_id, document_id);
+CREATE INDEX IF NOT EXISTS idx_triple_ext_chunk
+    ON rag_triple_extraction_tasks (chunk_id);
+
+
 -- 摄入任务表（异步 Worker 调度）
 CREATE TABLE IF NOT EXISTS rag_ingestion_jobs (
     id              BIGINT          PRIMARY KEY,

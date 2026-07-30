@@ -13,17 +13,15 @@ import org.dromara.rag.ingestion.service.pipeline.transformer.TextCleanupTransfo
 import org.dromara.rag.ingestion.vector.VectorIngestionService;
 import org.dromara.rag.engine.storage.ObjectStorageService;
 import org.dromara.rag.neo4j.extraction.EntityMerger;
-import org.dromara.rag.neo4j.extraction.ExtractionResult;
+import org.dromara.rag.neo4j.extraction.TripleExtractionOrchestrator;
 import org.dromara.rag.neo4j.extraction.TripleExtractionService;
 import org.dromara.rag.neo4j.graph.GraphWriteService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
-import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * 文档 ETL 摄入处理器，实现完整的 Extract-Transform-Load 流程。
@@ -95,6 +93,9 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
     /** 实体合并消歧服务（可选） */
     private final EntityMerger entityMerger;
 
+    /** 三元组抽取编排服务（可选，逐 chunk 记录状态 + 统一写入图谱） */
+    private final TripleExtractionOrchestrator tripleExtractionOrchestrator;
+
     /** 是否启用知识图谱抽取 */
     @Value("${graphrag.neo4j.extraction.enabled:false}")
     private boolean extractionEnabled;
@@ -123,7 +124,8 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
             VectorIngestionService vectorService,
             TripleExtractionService tripleExtractionService,
             GraphWriteService graphWriteService,
-            EntityMerger entityMerger
+            EntityMerger entityMerger,
+            TripleExtractionOrchestrator tripleExtractionOrchestrator
     ) {
         this.documentMapper = documentMapper;
         this.storageService = storageService;
@@ -135,6 +137,7 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
         this.tripleExtractionService = tripleExtractionService;
         this.graphWriteService = graphWriteService;
         this.entityMerger = entityMerger;
+        this.tripleExtractionOrchestrator = tripleExtractionOrchestrator;
     }
 
     /**
@@ -189,60 +192,8 @@ public class EtlDocumentIngestionProcessor implements DocumentIngestionProcessor
             return;
         }
         try {
-            ingestKnowledgeGraphInternal(documentId, groupId, chunks, fileName);
-        } catch (Exception e) {
-            // 图谱写入失败不中断主流程
-            log.warn("知识图谱摄入失败（不影响主流程）: documentId={}, groupId={}, reason={}",
-                    documentId, groupId, e.getMessage());
-        }
-    }
-
-    /**
-     * 知识图谱摄入：三元组抽取 + 图谱写入。
-     * <p>
-     * 从文档切片中抽取实体关系三元组，写入 Neo4j 图数据库。
-     * 此步骤失败不会中断主流程，仅记录警告日志。
-     * </p>
-     */
-    private void ingestKnowledgeGraphInternal(Long documentId, Long groupId,
-                                              List<DocumentChunkEntity> chunks, String fileName) {
-        try {
-            log.info("开始知识图谱摄入: documentId={}, groupId={}, chunkCount={}",
-                    documentId, groupId, chunks.size());
-
-            // 1. 三元组抽取
-            List<ExtractionResult> extractionResults =
-                    tripleExtractionService.extractFromChunks(chunks, fileName);
-
-            // 2. 实体合并消歧：将跨切片的实体别名归一到规范名称，避免同一实体多份节点
-            if (entityMerger != null && !extractionResults.isEmpty()) {
-                Map<String, String> aliasMap = entityMerger.buildEntityAliasMap(extractionResults);
-                extractionResults = extractionResults.stream()
-                        .map(result -> entityMerger.normalizeResult(result, aliasMap))
-                        .toList();
-            }
-
-            int totalTriples = extractionResults.stream()
-                    .mapToInt(r -> r.triples().size()).sum();
-            log.info("三元组抽取完成: documentId={}, extractionResults={}, totalTriples={}",
-                    documentId, extractionResults.size(), totalTriples);
-
-            // 3. 写入文档节点
-            graphWriteService.saveDocument(
-                    String.valueOf(documentId), fileName, String.valueOf(groupId));
-
-            // 4. 写入 Chunk 节点
-            for (DocumentChunkEntity chunk : chunks) {
-                graphWriteService.saveChunk(chunk.getId(), chunk.getChunkText(),
-                        chunk.getChunkIndex() != null ? chunk.getChunkIndex() : 0,
-                        documentId, groupId);
-            }
-
-            // 5. 写入三元组（实体和关系）
-            graphWriteService.saveTriples(extractionResults, groupId);
-
-            log.info("知识图谱写入完成: documentId={}, groupId={}", documentId, groupId);
-
+            // 使用编排服务：逐 chunk 抽取并记录状态，全部完成后统一写入图谱
+            tripleExtractionOrchestrator.orchestrate(documentId, groupId, null, chunks, fileName);
         } catch (Exception e) {
             // 图谱写入失败不中断主流程
             log.warn("知识图谱摄入失败（不影响主流程）: documentId={}, groupId={}, reason={}",

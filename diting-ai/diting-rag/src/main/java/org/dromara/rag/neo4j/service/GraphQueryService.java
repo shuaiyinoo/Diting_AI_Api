@@ -85,7 +85,8 @@ public class GraphQueryService {
 
         List<GraphVisualizationVO.Edge> edges = nodes.isEmpty()
                 ? List.of()
-                : queryEdgesAmong(gid, nodes.stream().map(GraphVisualizationVO.Node::id).toList(), cappedLimit * 2);
+                : GraphVisualizationVO.deduplicateEdges(
+                        queryEdgesAmong(gid, nodes.stream().map(GraphVisualizationVO.Node::id).toList(), cappedLimit * 2));
 
         return new GraphVisualizationVO(nodes, edges, System.currentTimeMillis() - startMs);
     }
@@ -147,7 +148,9 @@ public class GraphQueryService {
         }
 
         return new GraphVisualizationVO(
-                List.copyOf(nodeMap.values()), edges, System.currentTimeMillis() - startMs);
+                List.copyOf(nodeMap.values()),
+                GraphVisualizationVO.deduplicateEdges(edges),
+                System.currentTimeMillis() - startMs);
     }
 
     /**

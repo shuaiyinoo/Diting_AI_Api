@@ -252,6 +252,8 @@ public class GraphChatService {
         }
 
         return new GraphVisualizationVO(
-                List.copyOf(nodeMap.values()), edges, result.durationMs());
+                List.copyOf(nodeMap.values()),
+                GraphVisualizationVO.deduplicateEdges(edges),
+                result.durationMs());
     }
 }
